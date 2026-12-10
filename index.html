@@ -13,8 +13,8 @@
       --meest-blue: #0061AF;
       --meest-blue-dark: #004A87;
       --meest-sky: #00A3E0;
-      --meest-bg: #F0F6FC;
-      --meest-ice: #E6F1FC;
+      --meest-bg: #F4F8FC;
+      --meest-ice: #EBF3FB;
       --meest-card: #FFFFFF;
       --meest-border: #CFE0F2;
       --meest-text: #0B1F3A;
@@ -22,6 +22,9 @@
       --green: #059669;
       --green-bg: #ECFDF5;
       --green-border: #A7F3D0;
+      --amber: #B45309;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FDE68A;
       --shadow-card: 0 12px 32px -4px rgba(0, 65, 130, 0.08), 0 4px 12px -2px rgba(11, 31, 58, 0.04);
       --shadow-dropdown: 0 20px 40px -8px rgba(11, 31, 58, 0.18);
     }
@@ -42,7 +45,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Header */
+    /* Sticky Corporate Header */
     .meest-header {
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
@@ -54,7 +57,7 @@
     }
 
     .meest-header-inner {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 13px 20px;
       display: flex;
@@ -85,8 +88,6 @@
       border-radius: 12px;
       box-shadow: 0 4px 12px rgba(0, 97, 175, 0.28);
       user-select: none;
-      position: relative;
-      overflow: hidden;
       flex-shrink: 0;
     }
 
@@ -115,14 +116,15 @@
       flex-shrink: 0;
     }
 
+    /* Fixed-width green status badge so language switcher never shifts horizontally */
     .status-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      min-width: 120px;
+      width: 138px;
       white-space: nowrap;
-      padding: 5px 13px;
+      padding: 5px 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
@@ -179,7 +181,7 @@
 
     /* Main Layout */
     .main-container {
-      max-width: 1020px;
+      max-width: 1040px;
       width: 100%;
       margin: 0 auto;
       padding: 24px 16px 48px;
@@ -204,6 +206,7 @@
       margin-bottom: 18px;
       padding-bottom: 14px;
       border-bottom: 1px solid #E8F0F9;
+      min-height: 58px;
     }
 
     .card-top-info {
@@ -231,6 +234,7 @@
       justify-content: flex-end;
       gap: 8px;
       flex-shrink: 0;
+      min-height: 34px;
     }
 
     .spinner-pill {
@@ -268,7 +272,7 @@
       gap: 6px;
       min-width: 108px;
       white-space: nowrap;
-      background: #F4F8FD;
+      background: var(--meest-bg);
       border: 1px solid var(--meest-border);
       color: var(--meest-blue);
       font-size: 12.5px;
@@ -334,6 +338,11 @@
 
     .field-hint.found {
       color: var(--green);
+      font-weight: 700;
+    }
+
+    .field-hint.searching {
+      color: var(--meest-blue);
       font-weight: 700;
     }
 
@@ -475,7 +484,6 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.2s;
     }
 
     /* Suggestions Dropdown */
@@ -489,13 +497,24 @@
       border-radius: 14px;
       box-shadow: var(--shadow-dropdown);
       z-index: 50;
-      max-height: 310px;
+      max-height: 330px;
       overflow-y: auto;
       display: none;
     }
 
     .dropdown-panel.open {
       display: block;
+    }
+
+    .dropdown-status-row {
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--meest-blue);
+      background: #F4F9FE;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .dropdown-row {
@@ -556,14 +575,29 @@
       color: var(--meest-muted);
     }
 
-    .dropdown-best {
+    .dropdown-match-badge {
       font-size: 10.5px;
       font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 5px;
+    }
+
+    .dropdown-match-badge.exact {
       color: var(--green);
       background: var(--green-bg);
       border: 1px solid var(--green-border);
-      padding: 1px 6px;
-      border-radius: 5px;
+    }
+
+    .dropdown-match-badge.synonym {
+      color: var(--meest-blue);
+      background: #E8F3FD;
+      border: 1px solid #BBD9F7;
+    }
+
+    .dropdown-match-badge.semantic {
+      color: var(--amber);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
     }
 
     .dropdown-title {
@@ -572,6 +606,12 @@
       color: var(--meest-navy);
       margin-top: 4px;
       line-height: 1.35;
+    }
+
+    .dropdown-syn-hint {
+      font-size: 11.5px;
+      color: var(--meest-muted);
+      margin-top: 2px;
     }
 
     /* Result Card */
@@ -611,7 +651,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #F4F8FD;
+      background: var(--meest-bg);
       border: 1.5px solid var(--meest-border);
       padding: 5px 10px;
       border-radius: 9px;
@@ -677,6 +717,49 @@
       border-color: var(--meest-blue);
     }
 
+    .result-actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .verified-exact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      padding: 5px 11px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+
+    .btn-compact-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--meest-navy);
+      background: var(--meest-bg);
+      border: 1px solid var(--meest-border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-compact-action:hover {
+      background: var(--meest-blue);
+      color: #FFFFFF;
+      border-color: var(--meest-blue);
+    }
+
     .quad-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -691,7 +774,7 @@
       .meest-input.code-input { font-size: 18px; }
       .card-top-bar { flex-wrap: wrap; }
       .header-controls { flex-wrap: wrap; }
-      .status-pill { min-width: 0; }
+      .status-pill { width: auto; min-width: 116px; }
     }
 
     .lang-card {
@@ -855,7 +938,7 @@
       </div>
 
       <div class="header-controls">
-        <!-- Immediately ready green status badge -->
+        <!-- Fixed-width green status badge -->
         <div class="status-pill" id="dbStatusBadge">
           <span class="status-dot" id="dbStatusDot"></span>
           <span id="dbStatusText">Підключено</span>
@@ -906,7 +989,7 @@
             <span class="step-num step-num-1">1</span>
             <span id="uiRow1Label">HS Code / УКТ ЗЕД / CN / TARIC (4, 6, 8, 10 цифр)</span>
           </label>
-          <span class="field-hint" id="codeStatusHint">Напр.: 6309, 6309 00, 6309 00 00, 6309 00 00 00</span>
+          <span class="field-hint" id="codeStatusHint">Напр.: 0209 10 11 00, 6309, 8517 13, 8507 60</span>
         </div>
 
         <div class="input-wrapper">
@@ -917,7 +1000,7 @@
             inputmode="numeric"
             autocomplete="off"
             spellcheck="false"
-            placeholder="6309 00 00 00"
+            placeholder="0209 10 11 00"
           />
           <div class="input-controls">
             <button type="button" class="btn-clear-field" id="clearCodeFieldBtn" title="Clear">×</button>
@@ -954,7 +1037,7 @@
             id="descInput"
             class="meest-input"
             autocomplete="off"
-            placeholder="Вживаний одяг / Worn clothing / Odzież używana / Gebrauchte Kleidung..."
+            placeholder="Сало / Вживаний одяг / Павербанк / Згущене молоко / Гречка..."
           />
           <div class="input-controls">
             <button type="button" class="btn-clear-field" id="clearDescFieldBtn" title="Clear">×</button>
@@ -973,15 +1056,29 @@
       <div class="result-header-bar">
         <div class="levels-bar" id="levelsBar"></div>
 
-        <a
-          id="tariffNumberExternalLink"
-          href="https://www.tariffnumber.com/2026/63090000"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-tariff-ext"
-        >
-          <span>Tariffnumber.com ↗</span>
-        </a>
+        <div class="result-actions-group">
+          <span class="verified-exact-pill" id="verifiedExactBadge">
+            ✓ Tariffnumber.com (2026) — точний збіг
+          </span>
+
+          <button type="button" class="btn-compact-action" id="copyNoSpacesBtn">
+            <span id="uiCopyNoSpacesLabel">Без пробілів</span>
+          </button>
+
+          <button type="button" class="btn-compact-action" id="copyFullPathBtn">
+            <span id="uiCopyFullPathLabel">Повний шлях</span>
+          </button>
+
+          <a
+            id="tariffNumberExternalLink"
+            href="https://www.tariffnumber.com/2026/02091011"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-tariff-ext"
+          >
+            <span>Tariffnumber.com ↗</span>
+          </a>
+        </div>
       </div>
 
       <div class="quad-grid">
@@ -1050,12 +1147,16 @@
         converterHeading: 'Двосторонній митний конвертер',
         converterSub: 'Введіть 4-, 6-, 8- або 10-значний код у 1-му рядку чи назву товару у 2-му — миттєві підказки та живі дані з Tariffnumber.com',
         translating: 'Уточнення Tariffnumber.com...',
+        translatingShort: 'Переклад...',
+        searchingCodeHint: 'Пошук відповідного коду...',
+        searchingOnlineDropdown: 'Пошук відповідного коду в базі WCO HS та Tariffnumber.com...',
+        noMatchFound: 'Точного збігу не знайдено — уточніть назву товару',
         clearBtn: 'Очистити',
         row1Label: 'HS Code / УКТ ЗЕД / CN / TARIC (4, 6, 8, 10 цифр)',
-        row1HintDefault: 'Напр.: 6309, 6309 00, 6309 00 00, 6309 00 00 00',
+        row1HintDefault: 'Напр.: 0209 10 11 00, 6309, 8517 13, 8507 60',
         row1HintFound: '✓ Знайдено в класифікаторі',
         row2Label: 'Опис товару / Назва (UA • EN • PL • DE)',
-        row2Placeholder: 'Вживаний одяг / Worn clothing / Odzież używana / Gebrauchte Kleidung...',
+        row2Placeholder: 'Сало / Вживаний одяг / Павербанк / Згущене молоко / Гречка...',
         copyBtn: 'Копіювати',
         syncBoth: 'Двостороння синхронізація (UA • EN • PL • DE)',
         hierarchyTitle: 'Ієрархія митної класифікації',
@@ -1064,10 +1165,16 @@
         hierarchySubheading: 'Підпозиція',
         hierarchyCn: 'CN 8',
         hierarchyTaric: 'TARIC 10',
-        bestMatchBadge: 'Точний збіг',
+        badgeExact: 'Точний збіг',
+        badgeNameMatch: 'Збіг за назвою',
+        badgeSynonym: 'Синонім / Категорія',
+        badgeSemantic: 'Пошук WCO HS / Tariffnumber',
+        exactVerifiedBadge: '✓ Tariffnumber.com (2026) — точний збіг',
+        wcoVerifiedBadge: '✓ WCO HS / УКТ ЗЕД (2026)',
+        copyNoSpaces: 'Без пробілів',
+        copyFullPath: 'Повний шлях',
         sourceTariffLive: 'Tariffnumber.com (EU CN / TARIC 2026)',
         sourceWco: 'WCO HS / УКТ ЗЕД',
-        sourceLocal: 'Довідник Meest Customs',
         toastCopied: 'Скопійовано: ',
         toastEmpty: 'Поле порожнє'
       },
@@ -1078,12 +1185,16 @@
         converterHeading: 'Bidirectional Customs Converter',
         converterSub: 'Enter a 4-, 6-, 8-, or 10-digit code in Row 1 or a product name in Row 2 — instant matches + live Tariffnumber.com enrichment',
         translating: 'Enriching via Tariffnumber.com...',
+        translatingShort: 'Translating...',
+        searchingCodeHint: 'Searching for matching code...',
+        searchingOnlineDropdown: 'Searching matching HS/TARIC code in WCO HS & Tariffnumber.com...',
+        noMatchFound: 'No exact match found — try refining the product name',
         clearBtn: 'Clear',
         row1Label: 'HS Code / UKTZED / EU CN / TARIC (4, 6, 8, 10 digits)',
-        row1HintDefault: 'e.g. 6309, 6309 00, 6309 00 00, 6309 00 00 00',
+        row1HintDefault: 'e.g. 0209 10 11 00, 6309, 8517 13, 8507 60',
         row1HintFound: '✓ Matched in nomenclature',
         row2Label: 'Product Description / Name (UA • EN • PL • DE)',
-        row2Placeholder: 'Worn clothing / Вживаний одяг / Odzież używana / Gebrauchte Kleidung...',
+        row2Placeholder: 'Pig fat / Worn clothing / Power bank / Condensed milk / Buckwheat...',
         copyBtn: 'Copy',
         syncBoth: 'Bidirectional Sync (UA • EN • PL • DE)',
         hierarchyTitle: 'Customs Classification Hierarchy',
@@ -1092,10 +1203,16 @@
         hierarchySubheading: 'Subheading',
         hierarchyCn: 'CN 8',
         hierarchyTaric: 'TARIC 10',
-        bestMatchBadge: 'Best match',
+        badgeExact: 'Exact match',
+        badgeNameMatch: 'Name match',
+        badgeSynonym: 'Synonym / Category',
+        badgeSemantic: 'WCO HS / Tariffnumber search',
+        exactVerifiedBadge: '✓ Exact Tariffnumber.com (2026) match',
+        wcoVerifiedBadge: '✓ WCO Harmonized System (2026)',
+        copyNoSpaces: 'No spaces',
+        copyFullPath: 'Full path',
         sourceTariffLive: 'Tariffnumber.com (EU CN / TARIC 2026)',
         sourceWco: 'WCO Harmonized System',
-        sourceLocal: 'Meest Customs Dictionary',
         toastCopied: 'Copied: ',
         toastEmpty: 'Field is empty'
       },
@@ -1106,12 +1223,16 @@
         converterHeading: 'Dwukierunkowy konwerter celny',
         converterSub: 'Wpisz kod 4-, 6-, 8- lub 10-cyfrowy w 1. wierszu albo nazwę towaru w 2. wierszu — natychmiastowe dopasowanie i dane z Tariffnumber.com',
         translating: 'Pobieranie z Tariffnumber.com...',
+        translatingShort: 'Tłumaczenie...',
+        searchingCodeHint: 'Wyszukiwanie odpowiedniego kodu...',
+        searchingOnlineDropdown: 'Wyszukiwanie kodu w bazie WCO HS i Tariffnumber.com...',
+        noMatchFound: 'Nie znaleziono dokładnego dopasowania — doprecyzuj nazwę towaru',
         clearBtn: 'Wyczyść',
         row1Label: 'Kod HS / Kod CN / TARIC / UKTZED (4, 6, 8, 10 cyfr)',
-        row1HintDefault: 'Np.: 6309, 6309 00, 6309 00 00, 6309 00 00 00',
+        row1HintDefault: 'Np.: 0209 10 11 00, 6309, 8517 13, 8507 60',
         row1HintFound: '✓ Znaleziono w klasyfikatorze',
         row2Label: 'Opis towaru / Nazwa (UA • EN • PL • DE)',
-        row2Placeholder: 'Odzież używana / Worn clothing / Вживаний одяг / Gebrauchte Kleidung...',
+        row2Placeholder: 'Słonina / Odzież używana / Powerbank / Mleko zagęszczone / Kasza gryczana...',
         copyBtn: 'Kopiuj',
         syncBoth: 'Synchronizacja dwukierunkowa (UA • EN • PL • DE)',
         hierarchyTitle: 'Hierarchia klasyfikacji celnej',
@@ -1120,10 +1241,16 @@
         hierarchySubheading: 'Podpozycja',
         hierarchyCn: 'CN 8',
         hierarchyTaric: 'TARIC 10',
-        bestMatchBadge: 'Najlepszy wynik',
+        badgeExact: 'Dokładny wynik',
+        badgeNameMatch: 'Dopasowanie nazwy',
+        badgeSynonym: 'Synonim / Kategoria',
+        badgeSemantic: 'Szukaj WCO HS / Tariffnumber',
+        exactVerifiedBadge: '✓ Tariffnumber.com (2026) — dokładny opis',
+        wcoVerifiedBadge: '✓ WCO Harmonized System (2026)',
+        copyNoSpaces: 'Bez spacji',
+        copyFullPath: 'Pełna ścieżka',
         sourceTariffLive: 'Tariffnumber.com (EU CN / TARIC 2026)',
         sourceWco: 'WCO Harmonized System',
-        sourceLocal: 'Słownik Meest Customs',
         toastCopied: 'Skopiowano: ',
         toastEmpty: 'Pole jest puste'
       },
@@ -1134,12 +1261,16 @@
         converterHeading: 'Zweiseitiger Zolltarif-Konverter',
         converterSub: 'Geben Sie einen 4-, 6-, 8- oder 10-stelligen Code in Zeile 1 oder eine Warenbezeichnung in Zeile 2 ein — Sofortsuche + Tariffnumber.com',
         translating: 'Abruf von Tariffnumber.com...',
+        translatingShort: 'Übersetzung...',
+        searchingCodeHint: 'Suche nach passendem Code...',
+        searchingOnlineDropdown: 'Suche nach passendem Code in WCO HS & Tariffnumber.com...',
+        noMatchFound: 'Kein exakter Treffer — bitte Warenbezeichnung präzisieren',
         clearBtn: 'Löschen',
         row1Label: 'HS-Code / KN-Code / TARIC (4, 6, 8, 10 Ziffern)',
-        row1HintDefault: 'Z. B.: 6309, 6309 00, 6309 00 00, 6309 00 00 00',
+        row1HintDefault: 'Z. B.: 0209 10 11 00, 6309, 8517 13, 8507 60',
         row1HintFound: '✓ Im Zolltarif gefunden',
         row2Label: 'Warenbezeichnung / Artikel (UA • EN • PL • DE)',
-        row2Placeholder: 'Gebrauchte Kleidung / Worn clothing / Odzież używana / Вживаний одяг...',
+        row2Placeholder: 'Schweinespeck / Gebrauchte Kleidung / Powerbank / Kondensmilch / Buchweizen...',
         copyBtn: 'Kopieren',
         syncBoth: 'Zweiseitige Synchronisation (UA • EN • PL • DE)',
         hierarchyTitle: 'Zollklassifizierungshierarchie',
@@ -1148,10 +1279,16 @@
         hierarchySubheading: 'Unterposition',
         hierarchyCn: 'KN 8',
         hierarchyTaric: 'TARIC 10',
-        bestMatchBadge: 'Bester Treffer',
+        badgeExact: 'Exakter Treffer',
+        badgeNameMatch: 'Namensübereinstimmung',
+        badgeSynonym: 'Synonym / Kategorie',
+        badgeSemantic: 'WCO HS / Tariffnumber Suche',
+        exactVerifiedBadge: '✓ Exakter Tariffnumber.com (2026) Wortlaut',
+        wcoVerifiedBadge: '✓ WCO Harmonized System (2026)',
+        copyNoSpaces: 'Ohne Leerzeichen',
+        copyFullPath: 'Vollständiger Pfad',
         sourceTariffLive: 'Tariffnumber.com (EU KN / TARIC 2026)',
         sourceWco: 'WCO Harmonized System',
-        sourceLocal: 'Meest Customs Wörterbuch',
         toastCopied: 'Kopiert: ',
         toastEmpty: 'Feld ist leer'
       }
@@ -1258,31 +1395,331 @@
       "94": { uk: "Меблі; постільні речі, матраци; світильники та освітлювальні прилади", en: "Furniture; bedding, mattresses; lamps and lighting fittings", pl: "Meble; pościel, materace; lampy i oprawy oświetleniowe", de: "Möbel; Bettausstattungen, Matratzen; Beleuchtungskörper" },
       "95": { uk: "Іграшки, ігри та спортивний інвентар; їх частини та приладдя", en: "Toys, games and sports requisites; parts and accessories thereof", pl: "Zabawki, gry i przybory sportowe; ich części i akcesoria", de: "Spielzeug, Spiele, Unterhaltungsartikel und Sportgeräte" },
       "96": { uk: "Різні готові вироби (ручки, щітки, термоси, підгузки, запальнички)", en: "Miscellaneous manufactured articles", pl: "Artykuły przemysłowe różne", de: "Verschiedene Waren" },
-      "97": { uk: "Твори мистецтва, предмети колекціонування та антикваріат", en: "Works of art, collectors' pieces and antiques", pl: "Dzieła sztuki, przedmioty kolekcjonerskie i antyki", de: "Kunstgegenstände, Sammlungsstücke und Antiquitäten" }
+      "97": { uk: "Твори мистецтва, предмети колекціонування та антикваріат", en: "Works of art, collectors' pieces and antiques", pl: "Dzieła sztuki, przedmioty kolekcjściowe i antyki", de: "Kunstgegenstände, Sammlungsstücke und Antiquitäten" }
     };
 
     /**
      * ============================================================================
-     * 3. BUILT-IN INSTANT DICTIONARY (~70 COMMON GOODS WITH 4 LANGUAGES + SYNONYMS)
+     * 3. BUILT-IN VERBATIM EU CN / TARIC 2026 CATALOG (105+ SPECIFIC ITEMS)
      * ============================================================================
      */
     const BUILTIN_CATALOG = [
-      // Worn clothing & Textiles
+      // --- FOOD, MEAT, DAIRY, GRAINS & GROCERIES ---
       {
-        digits: "63090000", taric: "6309000000",
-        uk: "Вживаний одяг та інші вироби, що використовувалися (секонд-хенд)",
-        en: "Worn clothing and other worn articles",
-        pl: "Odzież używana i pozostałe artykuły używane",
-        de: "Altwaren (gebrauchte Kleidung und andere gebrauchte Waren)",
-        kw: "вживана одежда б/у одежда бу одяг секонд хенд секонд-хенд second hand secondhand used clothes altkleider"
+        digits: "02091011", taric: "0209101100",
+        uk: "Свинячий жир, відокремлений від пісного м'яса, свіжий, охолоджений, заморожений, солоний або в розсолі",
+        en: "Pig fat, free of lean meat, fresh, chilled, frozen, salted or in brine",
+        pl: "Tłuszcz wieprzowy bez chudego mięsa, świeży, schłodzony, zamrożony, solony lub w solance",
+        de: "Schweinespeck, frei von magerem Fleisch, frisch, gekühlt, gefroren, gesalzen oder in Salzlake",
+        synonyms: ["сало", "шпик", "смалець", "підчеревина", "свинячий жир", "lard", "pork fat", "słonina", "smalec", "schweinespeck", "schmalz"]
       },
       {
-        digits: "63101000", taric: "6310100000",
-        uk: "Ганчір'я, обрізки шпагату, мотузок та канатів, сортовані",
-        en: "Used or new rags, scrap twine, cordage, rope and cables, sorted",
-        pl: "Szmaty używane lub nowe, odpady szpagatu, powrozów, linek i lin, sortowane",
-        de: "Lumpen, Abfälle von Bindfäden, Seilen und Tauen, sortiert",
-        kw: "ветошь ганчір'я тряпки czyściwo szmaty rags lumpen putzlappen"
+        digits: "16010091", taric: "1601009100",
+        uk: "Ковбаси сухі або пастоподібні, сирі (сирокопчені та сиров'ялені)",
+        en: "Sausages, dry or for spreading, uncooked",
+        pl: "Kiełbasy suche lub do smarowania, niepoddane obróbce cieplnej",
+        de: "Würste, trocken oder streichfähig, nicht gegart",
+        synonyms: ["ковбаса", "сосиски", "сардельки", "салямі", "ковбаски", "шинка", "sausage", "salami", "kiełbasa", "parówki", "wurst"]
+      },
+      {
+        digits: "16024919", taric: "1602491900",
+        uk: "Інші готові чи консервовані продукти з м'яса свиней, включаючи суміші, з вмістом 80 мас. % або більше м'яса чи м'ясних субпродуктів будь-якого виду",
+        en: "Prepared or preserved meat, offal or blood of swine, containing >= 80 % by weight of meat or meat offal, of any kind, including mixtures (excl. hams, shoulders and loins)",
+        pl: "Przetworzone lub konserwowane mięso, podroby lub krew ze świń, zawierające >= 80 % masy mięsa lub podrobów dowolnego rodzaju, włączając mieszaniny",
+        de: "Fleisch, Schlachtnebenerzeugnisse oder Blut von Schweinen, zubereitet oder haltbar gemacht, mit einem Gehalt an Fleisch oder Schlachtnebenerzeugnissen von 80 GHT oder mehr",
+        synonyms: ["тушонка", "тушенка", "м'ясні консерви", "консерви м'ясні", "паштет", "canned meat", "konserwy mięsne", "fleischkonserven"]
+      },
+      {
+        digits: "04029910", taric: "0402991000",
+        uk: "Молоко та вершки згущені, з доданням цукру чи інших підсолоджувальних речовин, з вмістом жиру не більш як 9,5 мас. %",
+        en: "Milk and cream, concentrated, containing added sugar or other sweetening matter, of a fat content, by weight, not exceeding 9,5 %",
+        pl: "Mleko i śmietana, zagęszczone, zawierające dodatek cukru lub innego środka słodzącego, o zawartości tłuszczu nieprzekraczającej 9,5 % masy",
+        de: "Milch und Rahm, eingedickt, mit Zusatz von Zucker oder anderen Süßmitteln, mit einem Milchfettgehalt von 9,5 GHT oder weniger",
+        synonyms: ["згущене молоко", "згущівка", "сгущенка", "сгущенное молоко", "condensed milk", "mleko zagęszczone", "kondensmilch"]
+      },
+      {
+        digits: "04090000", taric: "0409000000",
+        uk: "Мед натуральний",
+        en: "Natural honey",
+        pl: "Miód naturalny",
+        de: "Natürlicher Honig",
+        synonyms: ["мед", "бджолиний мед", "медок", "honey", "miód", "honig"]
+      },
+      {
+        digits: "04069099", taric: "0406909900",
+        uk: "Сири інші (тверді та напівтверді)",
+        en: "Cheese, n.e.s.",
+        pl: "Sery, gdzie indziej niewymienione",
+        de: "Käse, anderweit weder genannt noch inbegriffen",
+        synonyms: ["сир", "твердий сир", "сыр", "пармезан", "чеддер", "гауда", "cheese", "ser", "käse"]
+      },
+      {
+        digits: "10081000", taric: "1008100000",
+        uk: "Гречка",
+        en: "Buckwheat",
+        pl: "Gryka",
+        de: "Buchweizen",
+        synonyms: ["гречка", "гречана крупа", "крупа гречана", "buckwheat", "kasza gryczana", "gryka", "buchweizen"]
+      },
+      {
+        digits: "10063098", taric: "1006309800",
+        uk: "Рис напівобрушений або повністю обрушений, полірований чи неполірований, глазурований чи неглазурований, довгозернистий",
+        en: "Semi-milled or wholly milled rice, whether or not polished or glazed, long grain",
+        pl: "Ryż półbielony lub bielony, nawet polerowany lub glazurowany, długoziarnisty",
+        de: "Halbgeschliffener oder vollständig geschliffener Reis, auch poliert oder glasiert, langkörnig",
+        synonyms: ["рис", "рисова крупа", "басматі", "жасмин", "rice", "ryż", "reis"]
+      },
+      {
+        digits: "11010015", taric: "1101001500",
+        uk: "Борошно із м'якої пшениці та спельти",
+        en: "Flour of common wheat and spelt",
+        pl: "Mąka ze pszenicy zwyczajnej i orkiszu",
+        de: "Mehl von Weichweizen und Spelz",
+        synonyms: ["борошно", "мука", "пшеничне борошно", "wheat flour", "mąka", "mehl"]
+      },
+      {
+        digits: "19021910", taric: "1902191000",
+        uk: "Макаронні вироби не піддані тепловій обробці, без начинки, що не містять яєць, без вмісту борошна або крупки із м'якої пшениці",
+        en: "Uncooked pasta, not stuffed or otherwise prepared, not containing eggs, containing no common wheat flour or meal",
+        pl: "Makarony niepoddane obróbce cieplnej, nienadziewane ani nieprzygotowane inaczej, niezawierające jaj, niezawierające mąki ani grysiku ze pszenicy zwyczajnej",
+        de: "Teigwaren, weder gekocht oder gefüllt noch in anderer Weise zubereitet, keine Eier enthaltend, kein Mehl oder Grieß von Weichweizen enthaltend",
+        synonyms: ["макарони", "вермішель", "спагеті", "паста", "локшина", "мівіна", "pasta", "spaghetti", "makaron", "nudeln"]
+      },
+      {
+        digits: "15121990", taric: "1512199010",
+        uk: "Олія соняшникова або сафлорова та їх фракції, рафіновані або нерафіновані, але без зміни їх хімічного складу, інші",
+        en: "Sunflower-seed or safflower oil and fractions thereof, whether or not refined, but not chemically modified, n.e.s.",
+        pl: "Olej słonecznikowy lub krokoszowy i ich frakcje, nawet rafinowane, ale niemodyfikowane chemicznie, gdzie indziej niewymienione",
+        de: "Sonnenblumenöl oder Safloröl und ihre Fraktionen, auch raffiniert, jedoch nicht chemisch modifiziert, anderweit weder genannt noch inbegriffen",
+        synonyms: ["олія", "соняшникова олія", "подсолнечное масло", "олія рослинна", "sunflower oil", "olej słonecznikowy", "sonnenblumenöl"]
+      },
+      {
+        digits: "08023200", taric: "0802320000",
+        uk: "Горіхи волоські очищені від шкаралупи",
+        en: "Walnuts, fresh or dried, shelled",
+        pl: "Orzechy włoskie, świeże lub suszone, bez łupin",
+        de: "Walnüsse, frisch oder getrocknet, ohne Schale",
+        synonyms: ["горіхи", "волоські горіхи", "грецькі горіхи", "горіх", "walnuts", "orzechy włoskie", "walnüsse"]
+      },
+      {
+        digits: "12060099", taric: "1206009900",
+        uk: "Насіння соняшнику, подрібнене або неподрібнене (крім насіння для сівби та очищеного в смугастій шкаралупі)",
+        en: "Sunflower seeds, whether or not broken (excl. for sowing and shelled, in grey-and-white-striped shell)",
+        pl: "Nasiona słonecznika, nawet łamane (z wył. do siewu oraz łuskanych, w łupinie w szaro-białe paski)",
+        de: "Sonnenblumenkerne, auch geschrotet (ausg. zur Aussaat sowie geschält, in grau-weiß gestreifter Schale)",
+        synonyms: ["насіння соняшнику", "семечки", "насіння", "соняшникове насіння", "sunflower seeds", "słonecznik", "sonnenblumenkerne"]
+      },
+      {
+        digits: "09012100", taric: "0901210000",
+        uk: "Кава смажена з кофеїном",
+        en: "Coffee, roasted, not decaffeinated",
+        pl: "Kawa palona, niepozbawiona kofeiny",
+        de: "Kaffee, geröstet, nicht entkoffeiniert",
+        synonyms: ["кава", "кофе", "кава в зернах", "мелена кава", "розчинна кава", "coffee", "kawa", "kaffee"]
+      },
+      {
+        digits: "09023000", taric: "0902300000",
+        uk: "Чай чорний (ферментований) та частково ферментований, у первинних упаковках масою нетто не більш як 3 кг",
+        en: "Black tea (fermented) and partly fermented tea, in immediate packings of a content not exceeding 3 kg",
+        pl: "Herbata czarna (fermentowana) i herbata częściowo fermentowana, w bezpośrednich opakowaniach o zawartości nieprzekraczającej 3 kg",
+        de: "Schwarzer Tee (fermentiert) und teilweise fermentierter Tee, in unmittelbaren Umschließungen mit einem Inhalt von 3 kg oder weniger",
+        synonyms: ["чай", "чорний чай", "зелений чай", "чай в пакетиках", "tea", "herbata", "tee"]
+      },
+      {
+        digits: "18063210", taric: "1806321000",
+        uk: "Шоколад та інші готові харчові продукти з вмістом какао, у брикетах, пластинках чи плитках, без начинки, з доданням злаків, плодів або горіхів",
+        en: "Chocolate and other food preparations containing cocoa, in blocks, slabs or bars, not filled, with added cereal, fruit or nuts",
+        pl: "Czekolada i pozostałe przetwory spożywcze zawierające kakao, w blokach, tabliczkach lub batonach, bez nadzienia, z dodatkiem zbóż, owoców lub orzechów",
+        de: "Schokolade und andere kakaohaltige Lebensmittelzubereitungen, in Tafeln, Stangen oder Riegeln, nicht gefüllt, mit Zusatz von Getreide, Früchten oder Nüssen",
+        synonyms: ["шоколад", "шоколадка", "цукерки", "батончик", "солодощі", "chocolate", "candy", "czekolada", "cukierki", "schokolade"]
+      },
+      {
+        digits: "19053119", taric: "1905311900",
+        uk: "Печиво солодке сухе, повністю або частково покрите шоколадом чи іншими виробами, що містять какао, у первинних упаковках масою нетто понад 85 г",
+        en: "Sweet biscuits, whether or not containing cocoa, completely or partially coated or covered with chocolate or other preparations containing cocoa, in immediate packings of a net content exceeding 85 g",
+        pl: "Herbatniki słodkie, nawet zawierające kakao, całkowicie lub częściowo pokryte czekolądą lub innymi przetworami zawierającymi kakao, w bezpośrednich opakowaniach o zawartości netto przekraczającej 85 g",
+        de: "Kekse und ähnliches Kleingebäck, gesüßt, auch kakaohaltig, ganz oder teilweise mit Schokolade oder anderen kakaohaltigen Zubereitungen überzogen oder bedeckt, in unmittelbaren Umschließungen mit einem Gewicht des Inhalts von mehr als 85 g",
+        synonyms: ["печиво", "печенье", "вафлі", "пряники", "biscuits", "cookies", "ciastka", "herbatniki", "kekse"]
+      },
+      {
+        digits: "21039090", taric: "2103909089",
+        uk: "Продукти для приготування соусів та готові соуси; смакові добавки та приправи змішані, інші",
+        en: "Sauces and preparations therefor; mixed condiments and mixed seasonings, n.e.s.",
+        pl: "Sosy i preparaty do nich; zmieszane przyprawy i zmieszane przyprawy korzenne, gdzie indziej niewymienione",
+        de: "Zubereitungen zum Herstellen von Würzsoßen und zubereitete Würzsoßen; zusammengesetzte Würzmittel, anderweit weder genannt noch inbegriffen",
+        synonyms: ["соус", "кетчуп", "майонез", "аджика", "гірчиця", "приправа", "sauce", "ketchup", "mayonnaise", "sos", "soße"]
+      },
+      {
+        digits: "23091011", taric: "2309101100",
+        uk: "Корм для собак або котів, розфасований для роздрібної торгівлі, без вмісту крохмалю або з вмістом крохмалю не більш як 10 мас. % і без вмісту молочних продуктів або з вмістом менш як 10 мас. %",
+        en: "Dog or cat food, put up for retail sale, containing no starch or containing 10 % or less by weight of starch and containing no milk products or less than 10 % by weight of such products",
+        pl: "Karma dla psów lub kotów, pakowana do sprzedaży detalicznej, niezawierająca skrobi lub zawierająca 10 % masy lub mniej skrobi i niezawierająca produktów mlecznych lub zawierająca mniej niż 10 % masy takich produktów",
+        de: "Hunde- oder Katzenfutter, in Aufmachungen für den Einzelverkauf, keine Stärke oder 10 GHT oder weniger Stärke enthaltend und keine Milcherzeugnisse oder weniger als 10 GHT Milcherzeugnisse enthaltend",
+        synonyms: ["корм", "корм для собак", "корм для котів", "зоотовари", "pet food", "dog food", "cat food", "karma", "hundefutter"]
+      },
+
+      // --- ELECTRONICS, POWER, TELECOM & GADGETS ---
+      {
+        digits: "85076000", taric: "8507600090",
+        uk: "Акумулятори електричні літій-іонні",
+        en: "Lithium-ion accumulators",
+        pl: "Akumulatory litowo-jonowe",
+        de: "Lithium-Ionen-Akkumulatoren",
+        synonyms: ["павербанк", "повербанк", "акумулятор", "батарея", "зарядна станція", "ecoflow", "bluetti", "power bank", "powerbank", "battery", "akku"]
+      },
+      {
+        digits: "85065010", taric: "8506501000",
+        uk: "Елементи первинні та батареї первинних елементів літієві циліндричні",
+        en: "Lithium primary cells and primary batteries, cylindrical",
+        pl: "Ogniwa galwaniczne i baterie galwaniczne litowe, cylindryczne",
+        de: "Lithium-Primärelemente und -Primärbatterien, zylindrisch",
+        synonyms: ["батарейки", "батарейка", "пальчикові батарейки", "aa", "aaa", "batteries", "baterie", "batterien"]
+      },
+      {
+        digits: "85044055", taric: "8504405590",
+        uk: "Перетворювачі статичні типів, що використовуються з телекомунікаційною апаратурою, машинами автоматичного оброблення інформації та їх блоками",
+        en: "Static converters of a kind used with telecommunication apparatus, automatic data-processing machines and units thereof",
+        pl: "Przekształtniki statyczne w rodzaju stosowanych z aparaturą telekomunikacyjną, maszynami do automatycznego przetwarzania danych i ich jednostkami",
+        de: "Stromrichter von der für Telekommunikationsgeräte, automatische Datenverarbeitungsmaschinen und deren Einheiten verwendeten Art",
+        synonyms: ["зарядний пристрій", "зарядка", "інвертор", "блок живлення", "адаптер", "charger", "inverter", "ładowarka", "zasilacz", "ladegerät"]
+      },
+      {
+        digits: "85022020", taric: "8502202000",
+        uk: "Електрогенераторні установки з поршневим двигуном внутрішнього згоряння з іскровим запалюванням, потужністю не більш як 7,5 кВА",
+        en: "Generating sets with spark-ignition internal combustion piston engines, of an output not exceeding 7,5 kVA",
+        pl: "Zespoły prądotwórcze z silnikami tłokowymi spalinowymi o zapłonie iskrowym, o mocy nieprzekraczającej 7,5 kVA",
+        de: "Stromerzeugungsaggregate mit Kolbenverbrennungsmotor mit Fremdzündung, mit einer Leistung von 7,5 kVA oder weniger",
+        synonyms: ["генератор", "бензогенератор", "інверторний генератор", "generator", "agregat", "stromerzeuger"]
+      },
+      {
+        digits: "85414300", taric: "8541430000",
+        uk: "Фотоелектричні елементи, зібрані в модулі або вмонтовані в панелі",
+        en: "Photovoltaic cells assembled in modules or made up into panels",
+        pl: "Ogniwa fotowoltaiczne połączone w moduły lub panele",
+        de: "Fotovoltaische Zellen, zu Modulen zusammestellt oder in Tafeln aufgemacht",
+        synonyms: ["сонячна панель", "сонячна батарея", "фотоелектрична панель", "solar panel", "panele fotowoltaiczne", "solarmodul"]
+      },
+      {
+        digits: "85131000", taric: "8513100000",
+        uk: "Ліхтарі електричні портативні, призначені для роботи з власним джерелом енергії",
+        en: "Portable electric lamps designed to function by their own source of energy",
+        pl: "Przenośne lampy elektryczne przystosowane do zasilania z własnego źródła energii",
+        de: "Tragbare elektrische Leuchten zum Betrieb mit eigener Stromquelle",
+        synonyms: ["ліхтарик", "ліхтар", "налобний ліхтар", "фонарик", "flashlight", "torch", "latarka", "taschenlampe"]
+      },
+      {
+        digits: "85171300", taric: "8517130000",
+        uk: "Смартфони",
+        en: "Smartphones",
+        pl: "Smartfony",
+        de: "Smartphones",
+        synonyms: ["смартфон", "телефон", "мобільний телефон", "айфон", "iphone", "samsung", "xiaomi", "smartphone", "smartfon", "handy"]
+      },
+      {
+        digits: "85176200", taric: "8517620000",
+        uk: "Машини для приймання, перетворення та передавання або відновлення голосу, зображень чи інших даних, включаючи комутаційну апаратуру та маршрутизатори",
+        en: "Machines for the reception, conversion and transmission or regeneration of voice, images or other data, including switching and routing apparatus",
+        pl: "Urządzenia do odbioru, konwersji i transmisji lub regeneracji głosu, obrazów lub innych danych, włączając urządzenia przełączające i routingowe",
+        de: "Geräte zum Empfangen, Konvertieren und Senden oder Regenerieren von Tönen, Bildern oder anderen Daten, einschließlich Vermittlungs- und Routinggeräten",
+        synonyms: ["роутер", "маршрутизатор", "вайфай", "смарт-годинник", "фітнес-браслет", "старлінк", "starlink", "router", "smartwatch"]
+      },
+      {
+        digits: "85183000", taric: "8518300090",
+        uk: "Навушники та телефони головні, об'єднані чи не об'єднані з мікрофоном, і комплекти, що складаються з мікрофона та одного або кількох гучномовців",
+        en: "Headphones and earphones, whether or not combined with a microphone, and sets consisting of a microphone and one or more loudspeakers",
+        pl: "Słuchawki nagłowne i douszne, nawet połączone z mikrofonem, oraz zestawy składające się z mikrofonu i jednego lub większej liczby głośników",
+        de: "Kopfhörer und Ohrhörer, auch mit Mikrofon kombiniert, sowie Zusammenstellungen, bestehend aus einem Mikrofon und einem oder mehreren Lautsprechern",
+        synonyms: ["навушники", "гарнітура", "airpods", "наушники", "headphones", "earphones", "słuchawki", "kopfhörer"]
+      },
+      {
+        digits: "85182100", taric: "8518210000",
+        uk: "Гучномовці поодинокі, змонтовані в корпусах",
+        en: "Single loudspeakers, mounted in their enclosures",
+        pl: "Pojedyncze głośniki, zamontowane w obudowach",
+        de: "Einzellautsprecher, in Gehäusen montiert",
+        synonyms: ["колонка", "портативна колонка", "блютуз колонка", "акустика", "jbl", "speaker", "głośnik", "lautsprecher"]
+      },
+      {
+        digits: "84713000", taric: "8471300000",
+        uk: "Машини автоматичного оброблення інформації портативні масою не більш як 10 кг, що складаються принаймні з центрального процесора, клавіатури та дисплея",
+        en: "Portable automatic data-processing machines, weighing not more than 10 kg, consisting of at least a central processing unit, a keyboard and a display",
+        pl: "Przenośne maszyny do automatycznego przetwarzania danych, o masie nieprzekraczającej 10 kg, składające się co najmniej z jednostki centralnej, klawiatury i monitora",
+        de: "Tragbare automatische Datenverarbeitungsmaschinen mit einem Gewicht von 10 kg oder weniger, mindestens aus einer Zentraleinheit, einer Tastatur und einem Bildschirm bestehend",
+        synonyms: ["ноутбук", "планшет", "макбук", "ноут", "macbook", "ipad", "laptop", "notebook", "tablet"]
+      },
+      {
+        digits: "84716060", taric: "8471606000",
+        uk: "Клавіатури",
+        en: "Keyboards",
+        pl: "Klawiatury",
+        de: "Tastaturen",
+        synonyms: ["клавіатура", "мишка", "комп'ютерна миша", "ігрова мишка", "keyboard", "mouse", "klawiatura", "mysz", "tastatur"]
+      },
+      {
+        digits: "85235110", taric: "8523511000",
+        uk: "Твердотільні енергонезалежні пристрої зберігання даних, незаписані",
+        en: "Solid-state, non-volatile data storage devices, unrecorded",
+        pl: "Półprzewodnikowe, nieulotne urządzenia do przechowywania danych, niezapisane",
+        de: "Nichtflüchtige Halbleiterspeichervorrichtungen, nicht aufgezeichnet",
+        synonyms: ["флешка", "накопичувач", "карта пам'яті", "жорсткий диск", "ssd", "usb", "flash drive", "pendrive"]
+      },
+      {
+        digits: "85444290", taric: "8544429090",
+        uk: "Провідники електричні інші на напругу не більш як 1 000 В, оснащені з'єднувальними пристроями",
+        en: "Electric conductors, for a voltage not exceeding 1 000 V, fitted with connectors (excl. of a kind used for telecommunications)",
+        pl: "Przewody elektryczne, na napięcie nieprzekraczające 1 000 V, wyposażone w złącza (z wył. tych w rodzaju stosowanych w telekomunikacji)",
+        de: "Elektrische Leiter, für eine Spannung von 1 000 V oder weniger, mit Anschlussstücken versehen (ausg. von der für die Telekommunikation verwendeten Art)",
+        synonyms: ["кабель", "подовжувач", "мережевий фільтр", "шнур", "перехідник", "usb", "hdmi", "type-c", "cable", "extension cord", "kabel"]
+      },
+      {
+        digits: "39269097", taric: "3926909790",
+        uk: "Вироби інші з пластмас та вироби з інших матеріалів товарних позицій 3901–3914, виготовлені не з листів, інші",
+        en: "Articles of plastics and articles of other materials of headings 3901 to 3914, n.e.s. (excl. made from sheet)",
+        pl: "Artykuły z tworzyw sztucznych oraz artykuły z pozostałych materiałów objętych pozycjami od 3901 do 3914, gdzie indziej niewymienione (z wył. wykonanych z arkuszy)",
+        de: "Waren aus Kunststoffen und Waren aus anderen Stoffen der Positionen 3901 bis 3914, anderweit weder genannt noch inbegriffen (ausg. aus Folien hergestellt)",
+        synonyms: ["чохол для телефону", "чохол", "бампер", "пластиковий контейнер", "органайзер", "phone case", "etui", "handyhülle"]
+      },
+      {
+        digits: "70071980", taric: "7007198000",
+        uk: "Скло безпечне загартоване (крім скла для транспортних засобів та емальованого)",
+        en: "Toughened (tempered) safety glass (excl. for vehicles and enamelled)",
+        pl: "Szkło bezpieczne hartowane (z wył. stosowanego w pojazdach oraz emaliowanego)",
+        de: "Vorgespanntes Sicherheitsglas (ausg. für Fahrzeuge und emailliert)",
+        synonyms: ["захисне скло", "скло на телефон", "загартоване скло", "screen protector", "szkło hartowane", "panzerglas"]
+      },
+      {
+        digits: "88062200", taric: "8806220000",
+        uk: "Безпілотні літальні апарати, призначені для польотів лише з дистанційним керуванням, з максимальною злітною масою понад 250 г, але не більш як 900 г",
+        en: "Unmanned aircraft, designed for remote-controlled flight only, with maximum take-off mass more than 250 g but not more than 900 g",
+        pl: "Bezzałogowe statki powietrzne, zaprojektowane wyłącznie do lotu zdalnie sterowanego, o maksymalnej masie startowej większej niż 250 g, ale nieprzekraczającej 900 g",
+        de: "Unbemannte Luftfahrzeuge, nur für ferngesteuerten Flug ausgelegt, mit einer höchstzulässigen Startmasse von mehr als 250 g, jedoch nicht mehr als 900 g",
+        synonyms: ["дрон", "квадрокоптер", "бпла", "мавік", "fpv", "dji", "mavic", "drone", "dron", "drohne"]
+      },
+
+      // --- CLOTHING, FOOTWEAR, BAGS & OUTDOOR GEAR ---
+      {
+        digits: "63090000", taric: "6309000000",
+        uk: "Одяг та інші вироби, що використовувалися",
+        en: "Worn clothing and other worn articles",
+        pl: "Odzież używana i pozostałe artykuły używane",
+        de: "Altwaren",
+        synonyms: ["вживаний одяг", "секонд-хенд", "секонд", "бу одяг", "одяг бу", "second hand", "secondhand", "used clothing", "odzież używana", "altkleider"]
+      },
+      {
+        digits: "62014010", taric: "6201401019",
+        uk: "Пальта, напівпальта, накидки, плащі, куртки (включаючи лижні), вітрівки, штормівки чоловічі або для хлопців, з хімічних ниток, масою на виріб не більш як 1 кг",
+        en: "Men's or boys' overcoats, car coats, capes, cloaks, anoraks (including ski jackets), windcheaters, wind-jackets and similar articles, of man-made fibres, of a weight per garment of not more than 1 kg",
+        pl: "Płaszcze, kurtki, peleryny, płaszcze z kapturem, anoraki (włączając kurtki narciarskie), wiatrówki i podobne artykuły, męskie lub chłopięce, z włókien chemicznych, o masie jednej sztuki nieprzekraczającej 1 kg",
+        de: "Mäntel, Kurzmäntel, Umhänge, Anoraks (einschließlich Skijacken), Windjacken, Blousons und ähnliche Waren, für Männer oder Knaben, aus Chemiefasern, mit einem Stückgewicht von 1 kg oder weniger",
+        synonyms: ["куртка", "пуховик", "куртка чоловіча", "пальто", "вітрівка", "бушлат", "парка", "jacket", "down jacket", "kurtka", "jacke"]
+      },
+      {
+        digits: "62024010", taric: "6202401019",
+        uk: "Пальта, напівпальта, накидки, плащі, куртки (включаючи лижні), вітрівки, штормівки жіночі або для дівчат, з хімічних ниток, масою на виріб не більш як 1 кг",
+        en: "Women's or girls' overcoats, car coats, capes, cloaks, anoraks (including ski jackets), windcheaters, wind-jackets and similar articles, of man-made fibres, of a weight per garment of not more than 1 kg",
+        pl: "Płaszcze, kurtki, peleryny, płaszcze z kapturem, anoraki (włączając kurtki narciarskie), wiatrówki i podobne artykuły, damskie lub dziewczęce, z włókien chemicznych, o masie jednej sztuki nieprzekraczającej 1 kg",
+        de: "Mäntel, Kurzmäntel, Umhänge, Anoraks (einschließlich Skijacken), Windjacken, Blousons und ähnliche Waren, für Frauen oder Mädchen, aus Chemiefasern, mit einem Stückgewicht von 1 kg oder weniger",
+        synonyms: ["куртка жіноча", "пуховик жіночий", "пальто жіноче", "жіноча куртка", "women jacket", "kurtka damska", "damenjacke"]
       },
       {
         digits: "61091000", taric: "6109100010",
@@ -1290,579 +1727,575 @@
         en: "T-shirts, singlets and other vests, knitted or crocheted, of cotton",
         pl: "T-shirty, podkoszulki i pozostałe koszulki, dziane, z bawełny",
         de: "T-Shirts und Unterhemden, aus Gewirken oder Gestricken, aus Baumwolle",
-        kw: "футболка футболки майка бавовна хлопок t-shirt koszulka"
+        synonyms: ["футболка", "майка", "поло", "футболки", "t-shirt", "koszulka"]
       },
       {
         digits: "61102091", taric: "6110209100",
-        uk: "Светри, пуловери, кардигани, худі та світшоти трикотажні з бавовни чоловічі",
-        en: "Jerseys, pullovers, cardigans, sweatshirts and similar articles, knitted, of cotton, for men or boys",
-        pl: "Swetry, pulowery, kardigany, bluzy z kapturem i podobne artykuły, dziane, z bawełny, męskie",
-        de: "Pullover, Strickjacken, Sweatshirts und ähnliche Waren, aus Gewirken, aus Baumwolle, für Männer",
-        kw: "светр свитер худі худи світшот кофта толстовка hoodie pullover"
+        uk: "Светри, пуловери, кардигани, жилети та аналогічні вироби трикотажні, з бавовни, чоловічі або для хлопців",
+        en: "Jerseys, pullovers, cardigans, waistcoats and similar articles, knitted or crocheted, of cotton, for men or boys",
+        pl: "Swetry, pulowery, kardigany, kamizelki i podobne artykuły, dziane, z bawełny, męskie lub chłopięce",
+        de: "Pullover, Strickjacken, Westen und ähnliche Waren, aus Gewirken oder Gestricken, aus Baumwolle, für Männer oder Knaben",
+        synonyms: ["худі", "светр", "світшот", "кофта", "толстовка", "джемпер", "фліска", "hoodie", "sweater", "sweatshirt", "bluza", "pullover"]
       },
       {
-        digits: "61103091", taric: "6110309100",
-        uk: "Светри, пуловери, худі та флісові кофти трикотажні з хімічних ниток",
-        en: "Jerseys, pullovers, cardigans and sweatshirts, knitted, of man-made fibres",
-        pl: "Swetry, pulowery i bluzy z włókien chemicznych, dziane",
-        de: "Pullover, Strickjacken und Sweatshirts aus Chemiefasern",
-        kw: "фліска флиска синтетика кофта толстовка sweatshirt"
-      },
-      {
-        digits: "62014010", taric: "6201401000",
-        uk: "Куртки, пуховики, пальта та вітрівки чоловічі із хімічних ниток",
-        en: "Men's or boys' overcoats, car coats, anoraks, windbreakers and similar articles, of man-made fibres",
-        pl: "Płaszcze, kurtki, anoraki, wiatrówki i podobne artykuły, męskie, z włókien chemicznych",
-        de: "Mäntel, Kurzmäntel, Anoraks, Windjacken und ähnliche Waren, für Männer oder Knaben, aus Chemiefasern",
-        kw: "куртка пуховик пальто вітрівка ветровка jacket kurtka winterjacke"
-      },
-      {
-        digits: "62024010", taric: "6202401000",
-        uk: "Куртки, пуховики, пальта та вітрівки жіночі із хімічних ниток",
-        en: "Women's or girls' overcoats, car coats, anoraks, windbreakers and similar articles, of man-made fibres",
-        pl: "Płaszcze, kurtki, anoraki, wiatrówki i podobne artykuły, damskie, z włókien chemicznych",
-        de: "Mäntel, Kurzmäntel, Anoraks, Windjacken und ähnliche Waren, für Frauen oder Mädchen, aus Chemiefasern",
-        kw: "куртка жіноча женская пуховик пальто"
+        digits: "61099020", taric: "6109902000",
+        uk: "Футболки, майки та інші натільні фуфайки трикотажні, з вовни або тонкого волосу тварин чи з хімічних ниток",
+        en: "T-shirts, singlets and other vests, knitted or crocheted, of wool or fine animal hair or man-made fibres",
+        pl: "T-shirty, podkoszulki i pozostałe koszulki, dziane, z wełny lub cienkiej sierści zwierzęcej, lub z włókien chemicznych",
+        de: "T-Shirts und Unterhemden, aus Gewirken oder Gestricken, aus Wolle oder feinen Tierhaaren oder aus Chemiefasern",
+        synonyms: ["термобілизна", "термокофта", "термоштани", "натільна білизна", "thermal underwear", "bielizna termoaktywna", "therounterwäsche"]
       },
       {
         digits: "62034231", taric: "6203423100",
-        uk: "Штани та джинси чоловічі з бавовняної тканини денім",
+        uk: "Штани та бриджі чоловічі або для хлопців, з бавовняної тканини денім",
         en: "Men's or boys' trousers and breeches, of cotton denim",
         pl: "Spodnie i bryczesy męskie lub chłopięce, z bawełnianej tkaniny dżinsowej (denim)",
-        de: "Hosen und Kniebundhosen für Männer oder Knaben, aus Baumwoll-Denim (Jeans)",
-        kw: "джинси джинсы штани штаны брюки jeans spodnie jeanshose"
+        de: "Hosen und Kniebundhosen für Männer oder Knaben, aus Baumwoll-Denim",
+        synonyms: ["джинси", "штани", "брюки", "штани чоловічі", "джинси чоловічі", "jeans", "trousers", "spodnie", "hose"]
       },
       {
-        digits: "62044300", taric: "6204430000",
-        uk: "Сукні жіночі або для дівчаток із синтетичних волокон",
-        en: "Women's or girls' dresses, of synthetic fibres",
-        pl: "Sukienki damskie lub dziewczęce z włókien syntetycznych",
-        de: "Kleider für Frauen oder Mädchen, aus synthetischen Chemiefasern",
-        kw: "сукня платье плаття сарафан dress sukienka kleid"
+        digits: "62046231", taric: "6204623100",
+        uk: "Штани та бриджі жіночі або для дівчат, з бавовняної тканини денім",
+        en: "Women's or girls' trousers and breeches, of cotton denim",
+        pl: "Spodnie i bryczesy damskie lub dziewczęce, z bawełnianej tkaniny dżinsowej (denim)",
+        de: "Hosen und Kniebundhosen für Frauen oder Mädchen, aus Baumwoll-Denim",
+        synonyms: ["джинси жіночі", "штани жіночі", "жіночі джинси", "лосини", "women jeans", "spodnie damskie", "damenjeans"]
       },
       {
-        digits: "62052000", taric: "6205200090",
-        uk: "Сорочки чоловічі або для хлопчиків з бавовни",
+        digits: "62063000", taric: "6206300010",
+        uk: "Блузки, сорочки та батники жіночі або для дівчат, з бавовни (включаючи вишиванки ручної роботи)",
+        en: "Women's or girls' blouses, shirts and shirt-blouses, of cotton",
+        pl: "Bluzki, koszule i bluzki koszulowe, damskie lub dziewczęce, z bawełny",
+        de: "Blusen und Hemdblusen, für Frauen oder Mädchen, aus Baumwolle",
+        synonyms: ["вишиванка", "вишиванка жіноча", "блузка", "сорочка жіноча", "vyshyvanka", "blouse", "bluzka", "bluse"]
+      },
+      {
+        digits: "62052000", taric: "6205200010",
+        uk: "Сорочки чоловічі або для хлопців, з бавовни (включаючи вишиванки)",
         en: "Men's or boys' shirts, of cotton",
-        pl: "Koszule męskie lub chłopięce z bawełny",
+        pl: "Koszule męskie lub chłopięce, z bawełny",
         de: "Hemden für Männer oder Knaben, aus Baumwolle",
-        kw: "сорочка рубашка shirt koszula hemd"
+        synonyms: ["вишиванка чоловіча", "сорочка", "сорочка чоловіча", "рубашка", "shirt", "koszula", "hemd"]
       },
       {
         digits: "61159500", taric: "6115950000",
-        uk: "Шкарпетки, гольфи та панчішно-шкарпеткові вироби трикотажні з бавовни",
-        en: "Socks and other hosiery, knitted or crocheted, of cotton",
-        pl: "Skarpety i pozostałe wyroby pończosznicze, dziane, z bawełny",
-        de: "Socken und andere Strumpfwaren, aus Gewirken, aus Baumwolle",
-        kw: "шкарпетки носки гольфи socks skarpety socken"
+        uk: "Колготки, панчохи, гольфи, шкарпетки та інші панчішно-шкарпеткові вироби, трикотажні, з бавовни",
+        en: "Pantyhose, tights, stockings, socks and other hosiery, knitted or crocheted, of cotton",
+        pl: "Rajstopy, pończochy, skarpety i pozostałe wyroby pończosznicze, dziane, z bawełny",
+        de: "Strumpfhosen, Strümpfe, Kniestrümpfe, Socken und andere Strumpfwaren, aus Gewirken oder Gestricken, aus Baumwolle",
+        synonyms: ["шкарпетки", "носки", "термошкарпетки", "колготки", "socks", "skarpety", "socken"]
+      },
+      {
+        digits: "65050090", taric: "6505009090",
+        uk: "Капелюхи та інші головні убори, трикотажні або виготовлені з мережива, повсті чи іншого текстильного матеріалу, з підкладкою або без підкладки",
+        en: "Hats and other headgear, knitted or crocheted, or made up from lace, felt or other textile fabric, in the piece (but not in strips), whether or not lined or trimmed",
+        pl: "Kapelusze i pozostałe nakrycia głowy, dziane lub wykonane z koronki, filcu lub innego materiału włókienniczego, w kawałku, nawet z podszewką lub przybraniem",
+        de: "Hüte und andere Kopfbedeckungen, gewirkt oder gestrickt oder aus Spitzen, Filz oder anderen Spinnstofferzeugnissen, als Meterware, auch ausgestattet",
+        synonyms: ["шапка", "балаклава", "баф", "кепка", "панама", "hat", "beanie", "balaclava", "czapka", "mütze"]
+      },
+      {
+        digits: "61169300", taric: "6116930000",
+        uk: "Рукавички, рукавиці та мітенки, трикотажні, із синтетичних ниток",
+        en: "Gloves, mittens and mitts, knitted or crocheted, of synthetic fibres",
+        pl: "Rękawiczki, mittenki i jednopalcówki, dziane, z włókien syntetycznych",
+        de: "Handschuhe, Fausthandschuhe und Halbhandschuhe, aus Gewirken oder Gestricken, aus synthetischen Chemiefasern",
+        synonyms: ["рукавиці", "рукавички", "тактичні рукавички", "зимові рукавиці", "gloves", "rękawiczki", "handschuhe"]
+      },
+      {
+        digits: "64039113", taric: "6403911300",
+        uk: "Взуття на підошві з гуми, пластмаси, натуральної або композиційної шкіри та з верхом із натуральної шкіри, що закриває щиколотку, з довжиною устілки 24 см або більше, чоловіче",
+        en: "Footwear with outer soles of rubber, plastics, leather or composition leather and uppers of leather, covering the ankle, with insoles of a length of 24 cm or more, for men",
+        pl: "Obuwie z podeszwami zewnętrznymi z gumy, tworzyw sztucznych, skóry wyprawionej lub wtórnej i cholewkami ze skóry wyprawionej, zakrywające kostkę, o długości wkładki 24 cm lub większej, męskie",
+        de: "Schuhe mit Laufsohlen aus Kautschuk, Kunststoff, Leder oder rekonstituiertem Leder und Oberteil aus Leder, den Knöchel bedeckend, mit einer Innensohlenlänge von 24 cm oder mehr, für Männer",
+        synonyms: ["берці", "черевики", "черевики шкіряні", "ботинки", "чоботи", "boots", "combat boots", "buty skórzane", "stiefel"]
+      },
+      {
+        digits: "64041100", taric: "6404110000",
+        uk: "Взуття спортивне; взуття тенісне, баскетбольне, гімнастичне, тренувальне та аналогічне взуття з підошвою з гуми або пластмаси та верхом із текстильних матеріалів",
+        en: "Sports footwear; tennis shoes, basketball shoes, gym shoes, training shoes and the like, with outer soles of rubber or plastics and uppers of textile materials",
+        pl: "Obuwie sportowe; obuwie tenisowe, koszykarskie, gimnastyczne, treningowe i podobne, z podeszwami zewnętrznymi z gumy lub tworzyw sztucznych i cholewkami z materiałów włókienniczych",
+        de: "Sportschuhe; Tennisschuhe, Basketballschuhe, Turnschuhe, Trainingsschuhe und dergleichen, mit Laufsohlen aus Kautschuk oder Kunststoff und Oberteil aus Spinnstoffen",
+        synonyms: ["кросівки", "кеди", "спортивне взуття", "кроссовки", "sneakers", "running shoes", "buty sportowe", "turnschuhe"]
+      },
+      {
+        digits: "42029291", taric: "4202929110",
+        uk: "Дорожні сумки, сумки для туалетних речей, рюкзаки та спортивні сумки, з лицьовою поверхнею з текстильних матеріалів",
+        en: "Travelling-bags, toilet bags, rucksacks and sports bags, with outer surface of textile materials",
+        pl: "Torby podróżne, kosmetyczki, plecaki i torby sportowe, o powierzchni zewnętrznej z materiałów włókienniczych",
+        de: "Reisetaschen, Kulturbeutel, Rucksäcke und Sporttaschen, mit Außenseite aus Spinnstoffen",
+        synonyms: ["рюкзак", "тактичний рюкзак", "баул", "спортивна сумка", "дорожня сумка", "backpack", "rucksack", "plecak"]
+      },
+      {
+        digits: "42021250", taric: "4202125000",
+        uk: "Саквояжі, валізи, дорожні сумки-кейси, кейси для ділових паперів, портфелі та аналогічні вироби з лицьовою поверхнею з литих пластмас",
+        en: "Trunks, suitcases, vanity cases, executive-cases, briefcases, school satchels and similar containers, with outer surface of moulded plastics",
+        pl: "Kufry, walizki, kuferki podróżne, aktówki, teczki, tornistry i podobne pojemniki, o powierzchni zewnętrznej z formowanych tworzyw sztucznych",
+        de: "Koffer, Handkoffer, Kosmetikkoffer, Aktenkoffer, Aktentaschen, Schultaschen und ähnliche Behältnisse, mit Außenseite aus geformtem Kunststoff",
+        synonyms: ["валіза", "чемодан", "дорожня валіза", "кейс", "suitcase", "luggage", "walizka", "koffer"]
+      },
+      {
+        digits: "42023100", taric: "4202310000",
+        uk: "Вироби, які зазвичай носять у кишені або в жіночій сумці, з лицьовою поверхнею з натуральної або композиційної шкіри",
+        en: "Articles of a kind normally carried in the pocket or in the handbag, with outer surface of leather or of composition leather",
+        pl: "Artykuły w rodzaju zwykle noszonych w kieszeni lub w torebce, o powierzchni zewnętrznej ze skóry wyprawionej lub ze skóry wtórnej",
+        de: "Waren, die ihrer Beschaffenheit nach dazu bestimmt sind, in der Tasche oder in der Handtasche getragen zu werden, mit Außenseite aus Leder oder rekonstituiertem Leder",
+        synonyms: ["гаманець", "портмоне", "кошелек", "візитниця", "обкладинка на паспорт", "wallet", "portfel", "geldbörse"]
+      },
+      {
+        digits: "42033000", taric: "4203300000",
+        uk: "Пояси, ремені, портупеї та патронташі з натуральної або композиційної шкіри",
+        en: "Belts and bandoliers, of leather or of composition leather",
+        pl: "Pasy i pasy z koalicyjką, ze skóry wyprawionej lub ze skóry wtórnej",
+        de: "Gürtel und Koppel, aus Leder oder rekonstituiertem Leder",
+        synonyms: ["ремінь", "пояс", "ремінь шкіряний", "тактичний ремінь", "belt", "pasek", "gürtel"]
+      },
+      {
+        digits: "94043000", taric: "9404300000",
+        uk: "Мішки спальні",
+        en: "Sleeping bags",
+        pl: "Śpiwory",
+        de: "Schlafsäcke",
+        synonyms: ["спальний мішок", "спальник", "зимовий спальник", "sleeping bag", "śpiwór", "schlafsack"]
+      },
+      {
+        digits: "39211900", taric: "3921190090",
+        uk: "Плити, листи, плівка, фольга та смуги інші з пористих пластмас (крім полімерів стиролу, вінілхлориду, поліуретанів та регенерованої целюлози)",
+        en: "Plates, sheets, film, foil and strip, of cellular plastics, n.e.s.",
+        pl: "Płyty, arkusze, folia, taśma i pasy, z tworzyw sztucznych komórkowych, gdzie indziej niewymienione",
+        de: "Tafeln, Platten, Folien, Filme, Bänder und Streifen, aus Zellkunststoffen, anderweit weder genannt noch inbegriffen",
+        synonyms: ["каремат", "карімат", "туристичний килимок", "килимок для йоги", "sleeping pad", "yoga mat", "karimata", "isomatte"]
+      },
+      {
+        digits: "63062200", taric: "6306220000",
+        uk: "Намети із синтетичних ниток",
+        en: "Tents, of synthetic fibres",
+        pl: "Namioty, z włókien syntetycznych",
+        de: "Zelte, aus synthetischen Chemiefasern",
+        synonyms: ["намет", "палатка", "туристичний намет", "tent", "namiot", "zelt"]
+      },
+
+      // --- HOME, KITCHEN & TEXTILES ---
+      {
+        digits: "96170000", taric: "9617000011",
+        uk: "Термоси та інші вакуумні посудини в зібраному вигляді; їх частини (крім скляних колб)",
+        en: "Vacuum flasks and other vacuum vessels, complete; parts thereof other than glass inners",
+        pl: "Termosy i pozostałe naczynia próżniowe, kompletne; ich części inne niż wkłady szklane",
+        de: "Isolierflaschen und andere Isolierbehälter, vollständig; Teile davon, ausgenommen Glaskolben",
+        synonyms: ["термос", "термокружка", "термочашка", "thermos", "vacuum flask", "kubek termiczny", "isolierkanne"]
+      },
+      {
+        digits: "76151080", taric: "7615108090",
+        uk: "Вироби столові, кухонні або інші побутові вироби та їх частини з алюмінію (крім литих)",
+        en: "Table, kitchen or other household articles and parts thereof, of aluminium (excl. cast)",
+        pl: "Artykuły stołowe, kuchenne lub pozostałe artykuły gospodarstwa domowego oraz ich części, z aluminium (z wył. odlewanych)",
+        de: "Haushaltsartikel, Hauswirtschaftsartikel und Teile davon, aus Aluminium (ausg. gegossen)",
+        synonyms: ["сковорідка", "пательня", "сковорода", "алюмінієва каструля", "frying pan", "patelnia", "bratpfanne"]
+      },
+      {
+        digits: "73239300", taric: "7323930090",
+        uk: "Вироби столові, кухонні або інші побутові вироби та їх частини з корозійностійкої (нержавіючої) сталі",
+        en: "Table, kitchen or other household articles and parts thereof, of stainless steel",
+        pl: "Artykuły stołowe, kuchenne lub pozostałe artykuły gospodarstwa domowego oraz ich części, ze stali nierdzewnej",
+        de: "Haushaltsartikel, Hauswirtschaftsartikel und Teile davon, aus nicht rostendem Stahl",
+        synonyms: ["каструля", "посуд", "кухонний посуд", "миска", "чайник металевий", "pot", "saucepan", "garnek", "kochtopf"]
+      },
+      {
+        digits: "82119200", taric: "8211920000",
+        uk: "Ножі інші з фіксованими лезами (включаючи кухонні та мисливські)",
+        en: "Knives with fixed blades (excl. table knives)",
+        pl: "Noże z ostrzami stałymi (z wył. noży stołowych)",
+        de: "Messer mit feststehender Klinge (ausg. Tafelmesser)",
+        synonyms: ["ніж", "кухонний ніж", "мультитул", "складаний ніж", "knife", "multitool", "nóż", "messer"]
       },
       {
         digits: "63022100", taric: "6302210000",
-        uk: "Білизна постільна бавовняна з друкованим малюнком",
+        uk: "Білизна постільна з бавовни, вибивна (з друкованим малюнком)",
         en: "Bedlinen, printed, of cotton",
         pl: "Bielizna pościelowa drukowana, z bawełny",
         de: "Bettwäsche, bedruckt, aus Baumwolle",
-        kw: "постільна білизна постельное белье простирадло підковдра bedlinen pościel"
+        synonyms: ["постільна білизна", "простирадло", "підковдра", "наволочка", "bedlinen", "bedding", "pościel", "bettwäsche"]
       },
       {
         digits: "63026000", taric: "6302600090",
-        uk: "Рушники махрові та білизна туалетна або кухонна з бавовни",
+        uk: "Білизна туалетна і кухонна, з махрових рушникових або аналогічних махрових тканин, з бавовни",
         en: "Toilet linen and kitchen linen, of terry towelling or similar terry fabrics, of cotton",
-        pl: "Bielizna toaletowa i kuchenna, z tkanin frotte, z bawełny",
-        de: "Handtücher und Küchenwäsche, aus Schlingengewebe (Frottiergewebe), aus Baumwolle",
-        kw: "рушник полотенце рушники полотенца towel ręcznik handtuch"
-      },
-
-      // Footwear, Bags & Headgear
-      {
-        digits: "64041100", taric: "6404110000",
-        uk: "Взуття спортивне, кросівки, кеди з верхом із текстильних матеріалів",
-        en: "Sports footwear; tennis shoes, basketball shoes, gym shoes and the like, with uppers of textile materials",
-        pl: "Obuwie sportowe; obuwie tenisowe, koszykarskie, gimnastyczne i podobne, z cholewkami z materiałów włókienniczych",
-        de: "Sportschuhe; Tennisschuhe, Basketballschuhe, Turnschuhe und dergleichen, mit Oberteil aus Spinnstoffen",
-        kw: "кросівки кроссовки кеди кеды спортивне взуття adidasy sneakers sportschuhe turnschuhe"
+        pl: "Bielizna toaletowa i kuchenna, z tkanin ręcznikowych frotte lub podobnych tkanin frotte, z bawełny",
+        de: "Wäsche zur Körperpflege und Küchenwäsche, aus Schlingengeweben (Frottiergeweben), aus Baumwolle",
+        synonyms: ["рушник", "махровий рушник", "рушники", "полотенце", "towel", "ręcznik", "handtuch"]
       },
       {
-        digits: "64039900", taric: "6403990000",
-        uk: "Взуття на підошві з гуми або пластмаси з верхом із натуральної шкіри",
-        en: "Footwear with outer soles of rubber or plastics and uppers of leather",
-        pl: "Obuwie z podeszwami zewnętrznymi z gumy lub tworzyw sztucznych i cholewkami ze skóry wyprawionej",
-        de: "Schuhe mit Laufsohlen aus Kautschuk oder Kunststoff und Oberteil aus Leder",
-        kw: "шкіряне взуття черевики ботинки туфлі чоботи leather shoes lederschuhe schuhe"
-      },
-      {
-        digits: "64029996", taric: "6402999600",
-        uk: "Взуття з підошвою та верхом із гуми або пластмаси (екошкіра, сандалі, капці)",
-        en: "Other footwear with outer soles and uppers of rubber or plastics",
-        pl: "Pozostałe obuwie z podeszwami i cholewkami z gumy lub tworzyw sztucznych",
-        de: "Andere Schuhe mit Laufsohlen und Oberteil aus Kautschuk oder Kunststoff",
-        kw: "сандалі сандалии капці тапочки шльопанці екошкіра"
-      },
-      {
-        digits: "65050030", taric: "6505003000",
-        uk: "Кепки, бейсболки, шапки та капелюхи трикотажні або з текстилю",
-        en: "Peaked caps, hats and other headgear, knitted or made up from textile fabric",
-        pl: "Czapki z daszkiem, kapelusze i pozostałe nakrycia głowy, dziane lub z tkanin",
-        de: "Schirmmützen, Hüte und andere Kopfbedeckungen, gewirkt oder aus Spinnstoffen",
-        kw: "шапка кепка бейсболка панама головний убір cap hat czapka mütze"
-      },
-      {
-        digits: "42029291", taric: "4202929190",
-        uk: "Рюкзаки, дорожні сумки, спортивні сумки з текстилю або полімерів",
-        en: "Travelling-bags, toilet bags, rucksacks and sports bags, with outer surface of plastic sheeting or textile materials",
-        pl: "Torby podróżne, kosmetyczki, plecaki i torby sportowe z powierzchnią zewnętrzną z tworzyw sztucznych lub materiałów włókienniczych",
-        de: "Reisetaschen, Kulturbeutel, Rucksäcke und Sporttaschen mit Außenseite aus Kunststofffolie oder Spinnstoffen",
-        kw: "рюкзак портфель ранець сумка дорожня спортивна сумка backpack plecak rucksack"
-      },
-      {
-        digits: "42022210", taric: "4202221000",
-        uk: "Сумки жіночі та клатчі з лицьовою поверхнею з листів пластмаси (екошкіра)",
-        en: "Handbags with outer surface of sheeting of plastics",
-        pl: "Torebki o powierzchni zewnętrznej z folii z tworzyw sztucznych",
-        de: "Handtaschen mit Außenseite aus Kunststofffolien",
-        kw: "сумка жіноча женская клатч сумочка handbag torebka handtasche"
-      },
-      {
-        digits: "42021211", taric: "4202121100",
-        uk: "Валізи дорожні, саквояжі та кейси з пластмаси або текстилю",
-        en: "Trunks, suitcases, vanity cases and briefcases of plastics or textile materials",
-        pl: "Kufry, walizki, kuferki podróżne i aktówki z tworzyw sztucznych lub tekstyliów",
-        de: "Koffer, Handkoffer, Kosmetikkoffer und Aktentaschen aus Kunststoff oder Spinnstoffen",
-        kw: "валіза чемодан кейс саквояж suitcase walizka koffer"
-      },
-      {
-        digits: "42023100", taric: "4202310090",
-        uk: "Гаманці, портмоне, візитниці та футляри зі шкіри",
-        en: "Wallets, purses, key-cases and similar articles with outer surface of leather",
-        pl: "Portfele, portmonetki, etui na klucze i podobne artykuły ze skóry",
-        de: "Brieftaschen, Geldbörsen, Schlüsseletuis und ähnliche Waren aus Leder",
-        kw: "гаманець кошелек портмоне візитниця wallet portfel geldbörse"
-      },
-
-      // Electronics, IT & Drones
-      {
-        digits: "85171300", taric: "8517130000",
-        uk: "Смартфони (телефони для стільникових мереж зв'язку)",
-        en: "Smartphones (telephones for cellular networks)",
-        pl: "Smartfony (telefony dla sieci komórkowych)",
-        de: "Smartphones (Telefone für zellulare Netzwerke)",
-        kw: "смартфон телефон мобільний телефон мобильный телефон айфон iphone samsung xiaomi smartfon handy"
-      },
-      {
-        digits: "84713000", taric: "8471300000",
-        uk: "Ноутбуки, ультрабуки та планшетні комп'ютери масою не більш як 10 кг",
-        en: "Portable automatic data-processing machines (laptops, notebooks, tablets), weighing not more than 10 kg",
-        pl: "Przenośne maszyny do automatycznego przetwarzania danych (laptopy, notebooki, tablety) o masie nieprzekraczającej 10 kg",
-        de: "Tragbare automatische Datenverarbeitungsmaschinen (Laptops, Notebooks, Tablets) mit einem Gewicht von <= 10 kg",
-        kw: "ноутбук ноут планшет макбук macbook ipad laptop notebook tablet"
-      },
-      {
-        digits: "84715000", taric: "8471500000",
-        uk: "Системні блоки персональних комп'ютерів та сервери",
-        en: "Processing units for automatic data-processing machines (desktop PCs and servers)",
-        pl: "Jednostki procesorowe do maszyn do automatycznego przetwarzania danych (komputery stacjonarne i serwery)",
-        de: "Verarbeitungseinheiten für automatische Datenverarbeitungsmaschinen (Desktop-PCs und Server)",
-        kw: "комп'ютер компьютер системний блок пк сервер desktop pc serwer rechner"
-      },
-      {
-        digits: "84716060", taric: "8471606000",
-        uk: "Клавіатури комп'ютерні",
-        en: "Computer keyboards",
-        pl: "Klawiatury komputerowe",
-        de: "Computertastaturen",
-        kw: "клавіатура клавиатура keyboard klawiatura tastatur"
-      },
-      {
-        digits: "84716070", taric: "8471607000",
-        uk: "Маніпулятори типу «миша» та трекболи комп'ютерні",
-        en: "Computer mice and trackballs",
-        pl: "Myszy komputerowe i trackballe",
-        de: "Computermäuse und Trackballs",
-        kw: "миша мишка мышь компьютерная mouse mysz maus"
-      },
-      {
-        digits: "85285210", taric: "8528521000",
-        uk: "Монітори комп'ютерні РК (LCD / LED / OLED)",
-        en: "Monitors capable of directly connecting to an automatic data-processing machine",
-        pl: "Monitory przystosowane do bezpośredniego podłączenia do maszyny do przetwarzania danych",
-        de: "Monitore zum unmittelbaren Anschluss an eine automatische Datenverarbeitungsmaschine",
-        kw: "монітор монитор дисплей monitor bildschirm"
-      },
-      {
-        digits: "85287240", taric: "8528724000",
-        uk: "Телевізори кольорові з рідкокристалічним екраном (Smart TV)",
-        en: "Reception apparatus for television, colour, with LCD/LED screen",
-        pl: "Odbiorniki telewizyjne kolorowe z ekranem ciekłokrystalicznym (LCD/LED)",
-        de: "Farbfernsehempfangsgeräte mit Flüssigkristallanzeige (LCD/LED)",
-        kw: "телевізор телевизор смарт тв telewizor tv fernseher"
-      },
-      {
-        digits: "85183000", taric: "8518300090",
-        uk: "Навушники та гарнітури, об'єднані чи не об'єднані з мікрофоном",
-        en: "Headphones and earphones, whether or not combined with a microphone",
-        pl: "Słuchawki nagłowne i douszne, nawet połączone z mikrofonem",
-        de: "Kopfhörer und Ohrhörer, auch mit Mikrofon kombiniert",
-        kw: "навушники наушники гарнітура airpods słuchawki kopfhörer headset"
-      },
-      {
-        digits: "85182100", taric: "8518210000",
-        uk: "Акустичні колонки та гучномовці (включаючи портативні Bluetooth-колонки)",
-        en: "Single loudspeakers, mounted in their enclosures",
-        pl: "Pojedyncze głośniki w obudowach (w tym głośniki przenośne)",
-        de: "Einzellautsprecher in Gehäusen (einschließlich Bluetooth-Lautsprecher)",
-        kw: "колонка колонки динамик jbl speaker głośnik lautsprecher"
-      },
-      {
-        digits: "85076000", taric: "8507600090",
-        uk: "Акумулятори літій-іонні, павербанки (Power Bank) та зарядні станції",
-        en: "Lithium-ion accumulators (batteries, power banks, portable power stations)",
-        pl: "Akumulatory litowo-jonowe (baterie, powerbanki, przenośne stacje zasilania)",
-        de: "Lithium-Ionen-Akkumulatoren (Batterien, Powerbanks, tragbare Powerstations)",
-        kw: "павербанк повербанк power bank акумулятор батарея зарядна станція ecoflow powerbank akku"
-      },
-      {
-        digits: "85044055", taric: "8504405590",
-        uk: "Зарядні пристрої, блоки живлення та адаптери для телефонів і ноутбуків",
-        en: "Static converters (battery chargers and power supply adapters)",
-        pl: "Przekształtniki statyczne (ładowarki i zasilacze sieciowe)",
-        de: "Stromrichter (Ladegeräte und Netzteile für Telefone und Computer)",
-        kw: "зарядка зарядний пристрій блок живлення адаптер ładowarka zasilacz charger ladegerät"
-      },
-      {
-        digits: "85444290", taric: "8544429090",
-        uk: "Кабелі USB, Type-C, HDMI та проводи електричні з роз'ємами",
-        en: "Electric conductors fitted with connectors (USB cables, charging cords, HDMI)",
-        pl: "Przewody elektryczne wyposażone w złącza (kable USB, HDMI, przewody ładujące)",
-        de: "Elektrische Leiter mit Anschlussstücken (USB-Kabel, Ladekabel, HDMI)",
-        kw: "кабель провод шнур usb type-c lightning hdmi cable kabel"
-      },
-      {
-        digits: "85235110", taric: "8523511000",
-        uk: "SSD-накопичувачі, USB-флешки та карти пам'яті",
-        en: "Solid-state non-volatile storage devices (SSD drives, USB flash drives, memory cards)",
-        pl: "Półprzewodnikowe nieulotne urządzenia pamięci (dyski SSD, pendrive'y, karty pamięci)",
-        de: "Nichtflüchtige Halbleiterspeichervorrichtungen (SSDs, USB-Sticks, Speicherkarten)",
-        kw: "флешка ссд накопичувач карта пам'яті ssd usb flash"
-      },
-      {
-        digits: "85176200", taric: "8517620000",
-        uk: "Маршрутизатори (роутери Wi-Fi), комутатори, модеми та мережеве обладнання",
-        en: "Machines for the reception, conversion and transmission of data (routers, switches, modems)",
-        pl: "Urządzenia do odbioru, konwersji i transmisji danych (routery, przełączniki, modemy)",
-        de: "Geräte zum Empfangen, Konvertieren und Senden von Daten (Router, Switches, Modems)",
-        kw: "роутер маршрутизатор вайфай модем комутатор router switch modem"
-      },
-      {
-        digits: "91021200", taric: "9102120000",
-        uk: "Смарт-годинники, фітнес-браслети та електронні наручні годинники",
-        en: "Wrist-watches, electrically operated, with opto-electronic display only (smartwatches)",
-        pl: "Zegarki naręczne zasilane elektrycznie, wyłącznie z wyświetlaczem optoelektronicznym (smartwatche)",
-        de: "Armbanduhren, elektrisch betrieben, nur mit optoelektronischer Anzeige (Smartwatches)",
-        kw: "смарт годинник умные часы фітнес браслет apple watch smartwatch zegarek uhr"
-      },
-      {
-        digits: "95045000", taric: "9504500000",
-        uk: "Ігрові приставки та консолі (PlayStation, Xbox, Nintendo)",
-        en: "Video game consoles and machines",
-        pl: "Konsole i urządzenia do gier wideo",
-        de: "Videospielkonsolen und -geräte",
-        kw: "ігрова приставка консоль плейстейшен playstation xbox nintendo steam deck"
-      },
-      {
-        digits: "88062200", taric: "8806220000",
-        uk: "Безпілотні літальні апарати (квадрокоптери, дрони) масою понад 250 г до 900 г",
-        en: "Unmanned aircraft (drones, quadcopters) with maximum take-off mass > 250 g but <= 900 g",
-        pl: "Bezzałogowe statki powietrzne (drony, kwadrokoptery) o masie startowej > 250 g do 900 g",
-        de: "Unbemannte Luftfahrzeuge (Drohnen, Quadrocopter) mit einer Startmasse > 250 g bis 900 g",
-        kw: "дрон квадрокоптер бпла мавік dji mavic dron drohne"
-      },
-      {
-        digits: "85414300", taric: "8541430000",
-        uk: "Сонячні панелі та фотоелектричні елементи в модулях",
-        en: "Photovoltaic cells assembled in modules or made up into panels (solar panels)",
-        pl: "Ogniwa fotowoltaiczne połączone w moduły lub panele (panele słoneczne)",
-        de: "Fotovoltaische Zellen, zu Modulen zusammengestellt oder in Tafeln aufgemacht (Solarmodule)",
-        kw: "сонячна панель солнечная панель сонячна батарея panele fotowoltaiczne solarmodul photovoltaik"
-      },
-      {
-        digits: "85022020", taric: "8502202000",
-        uk: "Генератори електроенергії бензинові потужністю до 7,5 кВА",
-        en: "Generating sets with spark-ignition internal combustion piston engines, output <= 7.5 kVA",
-        pl: "Zespoły prądotwórcze z silnikami tłokowymi spalinowymi o zapłonie iskrowym, o mocy <= 7,5 kVA",
-        de: "Stromerzeugungsaggregate mit Kolbenverbrennungsmotor mit Fremdzündung, Leistung <= 7,5 kVA",
-        kw: "генератор бензогенератор agregat prądotwórczy stromerzeuger"
-      },
-
-      // Food, Coffee, Tea, Drinks & Pet Food
-      {
-        digits: "09012100", taric: "0901210000",
-        uk: "Кава смажена з кофеїном (у зернах або мелена)",
-        en: "Coffee, roasted, not decaffeinated",
-        pl: "Kawa palona, niepozbawiona kofeiny",
-        de: "Kaffee, geröstet, nicht entkoffeiniert",
-        kw: "кава кофе кава в зернах мелена кава kawa ziarnista kawa mielona roasted coffee kaffee"
-      },
-      {
-        digits: "21011100", taric: "2101110011",
-        uk: "Кава розчинна, екстракти та концентрати кави",
-        en: "Extracts, essences and concentrates of coffee (instant coffee)",
-        pl: "Ekstrakty, esencje i koncentraty kawy (kawa rozpuszczalna)",
-        de: "Auszüge, Essenzen und Konzentrate aus Kaffee (löslicher Kaffee)",
-        kw: "розчинна кава растворимый кофе instant coffee"
-      },
-      {
-        digits: "09023000", taric: "0902300000",
-        uk: "Чай чорний ферментований в упаковках масою не більш як 3 кг",
-        en: "Black tea (fermented) in immediate packings of a content not exceeding 3 kg",
-        pl: "Herbata czarna (fermentowana) w bezpośrednich opakowaniach o zawartości nieprzekraczającej 3 kg",
-        de: "Schwarzer Tee (fermentiert) in unmittelbaren Umschließungen mit einem Inhalt von <= 3 kg",
-        kw: "чай чорний чай черный чай herbata czarna black tea schwarzer tee"
-      },
-      {
-        digits: "18063210", taric: "1806321000",
-        uk: "Шоколад у плитках, батончиках без начинки",
-        en: "Chocolate and other food preparations containing cocoa, in blocks, slabs or bars, not filled",
-        pl: "Czekolada i pozostałe przetwory spożywcze zawierające kakao, w blokach, tabliczkach lub batonach, bez nadzienia",
-        de: "Schokolade und andere kakaohaltige Lebensmittelzubereitungen in Tafeln, Stangen oder Riegeln, nicht gefüllt",
-        kw: "шоколад шоколадка czekolada schokolade"
-      },
-      {
-        digits: "17049065", taric: "1704906500",
-        uk: "Цукерки, желейні вироби, карамель та солодощі без какао",
-        en: "Sugar confectionery (sweets, gums, fruit jellies, caramels), not containing cocoa",
-        pl: "Wyroby cukiernicze (cukierki, żelki, karmelki), niezawierające kakaa",
-        de: "Zuckerwaren (Bonbons, Fruchtgummi, Karamellen), ohne Kakaogehalt",
-        kw: "цукерки конфеты солодощі мармелад желейки candy sweets cukierki"
-      },
-      {
-        digits: "19053119", taric: "1905311900",
-        uk: "Печиво солодке, вафлі та кондитерські вироби",
-        en: "Sweet biscuits, waffles and wafers",
-        pl: "Herbatniki słodkie, gofry i wafle",
-        de: "Kekse und ähnliches Kleingebäck, gesüßt; Waffeln",
-        kw: "печиво печенье вафлі biscuits cookies ciastka kekse"
-      },
-      {
-        digits: "04069021", taric: "0406902100",
-        uk: "Сири тверді та напівтверді (Чеддер, Гауда, Пармезан)",
-        en: "Cheddar and other hard/semi-hard cheeses",
-        pl: "Ser Cheddar oraz pozostałe sery twarde i półtwarde",
-        de: "Cheddar und anderer Hart- und Schnittkäse",
-        kw: "сир сыр твердий сир пармезан гауда ser żółty cheese käse"
-      },
-      {
-        digits: "15092000", taric: "1509200000",
-        uk: "Олія оливкова першого холодного віджиму (Extra Virgin)",
-        en: "Extra virgin olive oil",
-        pl: "Oliwa z oliwek najwyższej jakości z pierwszego tłoczenia (Extra Virgin)",
-        de: "Natives Olivenöl extra (Extra Virgin)",
-        kw: "оливкова олія оливковое масло oliwa z oliwek olive oil olivenöl"
-      },
-      {
-        digits: "04090000", taric: "0409000000",
-        uk: "Мед натуральний бджолиний",
-        en: "Natural honey",
-        pl: "Miód naturalny",
-        de: "Natürlicher Honig",
-        kw: "мед бджолиний мед miód naturalny honig"
-      },
-      {
-        digits: "23091011", taric: "2309101100",
-        uk: "Корм для собак або котів, розфасований для роздрібної торгівлі",
-        en: "Dog or cat food, put up for retail sale",
-        pl: "Karma dla psów lub kotów, pakowana do sprzedaży detalicznej",
-        de: "Hunde- oder Katzenfutter, in Aufmachungen für den Einzelverkauf",
-        kw: "корм для собак корм для котів зоотовари karma dla psa pet food hundefutter"
-      },
-
-      // Automotive, Tyres & Bikes
-      {
-        digits: "40111000", taric: "4011100090",
-        uk: "Шини пневматичні гумові нові для легкових автомобілів",
-        en: "New pneumatic tyres, of rubber, of a kind used on motor cars",
-        pl: "Nowe opony pneumatyczne, z gumy, w rodzaju stosowanych w samochodach osobowych",
-        de: "Neue Luftreifen aus Kautschuk, von der für Personenkraftwagen verwendeten Art",
-        kw: "шини автошини резина покришки колеса opony samochodowe car tires autoreifen reifen"
-      },
-      {
-        digits: "87032319", taric: "8703231900",
-        uk: "Автомобілі легкові нові з бензиновим двигуном об'ємом 1500–3000 см³",
-        en: "Motor cars and other motor vehicles principally designed for the transport of persons (spark-ignition, 1500–3000 cc, new)",
-        pl: "Samochody osobowe nowe z silnikiem tłokowym o zapłonie iskrowym o pojemności 1500–3000 cm³",
-        de: "Personenkraftwagen, neu, mit Kolbenverbrennungsmotor mit Fremdzündung, Hubraum 1500–3000 cm³",
-        kw: "автомобіль авто машина легковий автомобіль samochód osobowy passenger car pkw"
-      },
-      {
-        digits: "87032390", taric: "8703239000",
-        uk: "Автомобілі легкові вживані (б/у) з бензиновим двигуном 1500–3000 см³",
-        en: "Used motor cars for the transport of persons (spark-ignition, 1500–3000 cc)",
-        pl: "Samochody osobowe używane z silnikiem o zapłonie iskrowym o pojemności 1500–3000 cm³",
-        de: "Personenkraftwagen, gebraucht, mit Kolbenverbrennungsmotor mit Fremdzündung, Hubraum 1500–3000 cm³",
-        kw: "вживане авто б/у авто машина бу samochód używany used car gebrauchtwagen"
-      },
-      {
-        digits: "87038010", taric: "8703801000",
-        uk: "Електромобілі легкові нові (приводяться в рух виключно електродвигуном)",
-        en: "Motor cars with only electric motor for propulsion, new",
-        pl: "Samochody osobowe napędzane wyłącznie silnikiem elektrycznym, nowe",
-        de: "Personenkraftwagen, nur mit Elektromotor zum Antrieb, neu",
-        kw: "електромобіль електрокар тесла tesla samochód elektryczny electric car elektroauto"
-      },
-      {
-        digits: "87089997", taric: "8708999790",
-        uk: "Запчастини та приладдя до моторних транспортних засобів (автозапчастини)",
-        en: "Parts and accessories of motor vehicles (auto parts)",
-        pl: "Części i akcesoria do pojazdów silnikowych (części samochodowe)",
-        de: "Teile und Zubehör für Kraftfahrzeuge (Autoteile / Kfz-Ersatzteile)",
-        kw: "автозапчастини запчастини автозапчасти деталі авто części samochodowe car parts autoteile"
-      },
-      {
-        digits: "87083091", taric: "8708309100",
-        uk: "Гальмівні колодки та диски для автомобілів",
-        en: "Brakes and servo-brakes; parts thereof (brake pads and discs)",
-        pl: "Hamulce i hamulce ze wspomaganiem oraz ich części (klocki i tarcze hamulcowe)",
-        de: "Bremsen und Servobremsen sowie Teile davon (Bremsbeläge und Bremsscheiben)",
-        kw: "гальмівні колодки гальмівний диск тормозные колодки klocki hamulcowe brake pads bremsbeläge"
-      },
-      {
-        digits: "27101981", taric: "2710198100",
-        uk: "Моторні оливи та мастила для автомобілів",
-        en: "Motor oils, compressor lube oils, turbine lube oils",
-        pl: "Oleje silnikowe, oleje smarowe do sprężarek i turbin",
-        de: "Motorenöle, Kompressoren- und Turbinenschmieröle",
-        kw: "моторна олива моторное масло мастило olej silnikowy motor oil motoröl"
-      },
-      {
-        digits: "87116090", taric: "8711609090",
-        uk: "Електросамокати, електровелосипеди та електроскутери",
-        en: "Cycles and scooters with electric motor for propulsion",
-        pl: "Rowery i hulajnogi z silnikiem elektrycznym do napędu",
-        de: "Fahrräder und Roller mit Elektromotor zum Antrieb (E-Scooter, E-Bikes)",
-        kw: "електросамокат електровелосипед скутер hulajnoga elektryczna electric scooter e-bike elektroroller"
-      },
-      {
-        digits: "87120030", taric: "8712003090",
-        uk: "Велосипеди двоколісні без двигуна (гірські, міські, шосейні)",
-        en: "Bicycles and other cycles, not motorised",
-        pl: "Rowery dwukołowe i pozostałe rowery, bez silnika",
-        de: "Zweiräder und andere Fahrräder, ohne Motor",
-        kw: "велосипед велик ровер rower bicycle fahrrad"
-      },
-
-      // Cosmetics, Pharmacy & Supplements
-      {
-        digits: "33030010", taric: "3303001000",
-        uk: "Парфуми та парфумована вода",
-        en: "Perfumes and eau de parfum",
-        pl: "Perfumy i wody perfumowane",
-        de: "Parfüms und Eau de Parfum",
-        kw: "парфуми духи парфюм парфумерія perfume perfumy parfüm"
-      },
-      {
-        digits: "33049900", taric: "3304990000",
-        uk: "Засоби косметичні для догляду за шкірою (креми, сироватки, лосьйони)",
-        en: "Beauty or make-up preparations and preparations for the care of the skin (creams, serums, lotions)",
-        pl: "Preparaty upiększające lub do makijażu oraz preparaty do pielęgnacji skóry (kremy, serum, balsamy)",
-        de: "Zubereitete Schönheits- oder Schminkmittel und Zubereitungen zur Hautpflege (Cremes, Seren, Lotionen)",
-        kw: "косметика крем сироватка лосьйон kosmetyki krem do twarzy skincare kosmetik creme"
-      },
-      {
-        digits: "34025010", taric: "3402501000",
-        uk: "Пральні порошки, гелі та капсули для прання, розфасовані для роздрібної торгівлі",
-        en: "Washing preparations and cleaning preparations, put up for retail sale (laundry detergents)",
-        pl: "Preparaty piorące i preparaty czyszczące, pakowane do sprzedaży detalicznej (proszki i płyny do prania)",
-        de: "Waschmittel und Reinigungsmittel, in Aufmachungen für den Einzelverkauf",
-        kw: "пральний порошок стиральный порошок гель для прання капсули побутова хімія detergent waschmittel"
-      },
-      {
-        digits: "21069092", taric: "2106909260",
-        uk: "Вітаміни, дієтичні добавки (БАДи) та спортивне харчування (протеїн, омега-3)",
-        en: "Food supplements, vitamins and sports nutrition preparations",
-        pl: "Suplementy diety, witaminy oraz odżywki dla sportowców",
-        de: "Nahrungsergänzungsmittel, Vitamine und Sportlernahrung",
-        kw: "вітаміни бади добавки протеїн омега 3 спортивне харчування vitamins supplements"
-      },
-      {
-        digits: "30049000", taric: "3004900000",
-        uk: "Лікарські засоби (медикаменти), дозовані або розфасовані для роздрібної торгівлі",
-        en: "Medicaments consisting of mixed or unmixed products for therapeutic or prophylactic uses, put up in measured doses",
-        pl: "Leki złożone z produktów zmieszanych lub niezmieszanych do celów terapeutycznych lub profilaktycznych, w dawkach",
-        de: "Arzneiwaren aus gemischten oder ungemischten Erzeugnissen zu therapeutischen oder prophylaktischen Zwecken, dosiert",
-        kw: "ліки медикаменти таблетки препарати leki lekarstwa medicines arzneimittel medikamente"
-      },
-
-      // Home Appliances, Furniture, Tools, Toys & Packaging
-      {
-        digits: "85167100", taric: "8516710000",
-        uk: "Кавоварки та кавомашини електричні побутові",
-        en: "Electro-thermic coffee or tea makers",
-        pl: "Elektryczne ekspresy do kawy lub herbaty",
-        de: "Elektrothermische Kaffee- oder Teemaschinen",
-        kw: "кавомашина кавоварка кофемашина delonghi coffee maker ekspres kaffeemaschine"
-      },
-      {
-        digits: "85081100", taric: "8508110000",
-        uk: "Пилососи та роботи-пилососи потужністю не більше 1500 Вт",
-        en: "Vacuum cleaners, including robot vacuum cleaners, of a power not exceeding 1500 W",
-        pl: "Odkurzacze, w tym odkurzacze automatyczne (roboty), o mocy nieprzekraczającej 1500 W",
-        de: "Staubsauger, einschließlich Staubsaugerroboter, mit einer Leistung von 1500 W oder weniger",
-        kw: "пилосос робот пилосос пылесос dyson roborock vacuum cleaner odkurzacz staubsauger"
+        digits: "94049090", taric: "9404909000",
+        uk: "Речі постільні та аналогічні вироби меблювання (наприклад, ковдри стьобані, пухові ковдри, диванні подушки, пуфи та подушки) інші",
+        en: "Articles of bedding and similar furnishing (for example, quilts, eiderdowns, cushions, pouffes and pillows), n.e.s.",
+        pl: "Artykuły pościelowe i podobne artykuły wyposażenia (na przykład kołdry, pierzyny, poduszki, pufy i jaśki), gdzie indziej niewymienione",
+        de: "Bettausstattungen und ähnliche Waren (z. B. Steppdecken, Federbetten, Kissen, Schlummerrollen und Kopfkissen), anderweit weder genannt noch inbegriffen",
+        synonyms: ["подушка", "ковдра", "плед", "покривало", "pillow", "blanket", "duvet", "poduszka", "kołdra", "kissen", "decke"]
       },
       {
         digits: "94036010", taric: "9403601000",
-        uk: "Меблі дерев'яні для їдалень та віталень (столи, комоди, шафи)",
+        uk: "Меблі дерев'яні типу тих, що використовуються в їдальнях та вітальнях",
         en: "Wooden furniture of a kind used in the dining room and the living room",
         pl: "Meble drewniane w rodzaju stosowanych w jadalni i salonie",
-        de: "Holzmöbel von der in Ess- und Wohnzimmern verwendeten Art (Tische, Schränke, Kommoden)",
-        kw: "меблі мебель стіл шафа комод meble drewniane furniture holzmöbel möbel"
+        de: "Holzmöbel von der in Ess- und Wohnzimmern verwendeten Art",
+        synonyms: ["меблі", "меблі дерев'яні", "стіл", "комод", "шафа", "тумба", "furniture", "wooden furniture", "meble", "möbel"]
+      },
+
+      // --- COSMETICS, HYGIENE, SUPPLEMENTS & HEALTH ---
+      {
+        digits: "33030010", taric: "3303001000",
+        uk: "Парфуми (духи)",
+        en: "Perfumes",
+        pl: "Perfumy",
+        de: "Parfüms",
+        synonyms: ["парфуми", "духи", "парфумована вода", "туалетна вода", "одеколон", "perfume", "eau de parfum", "perfumy", "parfüm"]
       },
       {
-        digits: "94013100", taric: "9401310000",
-        uk: "Крісла офісні та геймерські обертові з регулюванням висоти",
-        en: "Swivel seats with variable height adjustment, of wood or upholstered (office & gaming chairs)",
-        pl: "Siedziska obrotowe z regulacją wysokości (fotele biurowe i gamingowe)",
-        de: "Drehstühle mit verstellbarer Sitzhöhe (Bürostühle und Gaming-Stühle)",
-        kw: "крісло офісне крісло геймерське крісло стілець fotel biurowy office chair bürostuhl"
+        digits: "33049900", taric: "3304990000",
+        uk: "Засоби косметичні або для макіяжу та засоби для догляду за шкірою (крім лікарських), включаючи сонцезахисні засоби або засоби для засмаги, інші",
+        en: "Beauty or make-up preparations and preparations for the care of the skin (other than medicaments), including sunscreen or suntan preparations, n.e.s.",
+        pl: "Preparaty upiększające lub do makijażu oraz preparaty do pielęgnacji skóry (inne niż leki), włączając preparaty przeciwsłoneczne lub do opalania, gdzie indziej niewymienione",
+        de: "Zubereitete Schönheits- oder Schminkmittel und Zubereitungen zur Hautpflege (ausgenommen Arzneiwaren), einschließlich Sonnenschutz- oder Bräunungsmittel, anderweit weder genannt noch inbegriffen",
+        synonyms: ["крем", "крем для обличчя", "патчі", "гідрогелеві патчі", "сироватка", "косметика", "лосьйон", "міцелярна вода", "cream", "skincare", "krem", "kosmetyki"]
       },
       {
-        digits: "94054239", taric: "9405423900",
-        uk: "Світильники та освітлювальні прилади світлодіодні (LED лампи, прожектори, люстри)",
-        en: "Luminaires and lighting fittings, designed for use solely with light-emitting diode (LED) light sources",
-        pl: "Oprawy oświetleniowe przystosowane wyłącznie do stosowania ze źródłami światła LED",
-        de: "Leuchten und Beleuchtungskörper, ausschließlich zur Verwendung mit LED-Lichtquellen bestimmt",
-        kw: "світильник лампа лед лампа люстра прожектор oświetlenie led led-leuchte beleuchtung"
+        digits: "33041000", taric: "3304100000",
+        uk: "Засоби для макіяжу губ",
+        en: "Lip make-up preparations",
+        pl: "Preparaty do makijażu ust",
+        de: "Schminkmittel für die Lippen",
+        synonyms: ["помада", "блиск для губ", "бальзам для губ", "гігієнічна помада", "lipstick", "lip gloss", "szminka", "lippenstift"]
       },
       {
-        digits: "84672199", taric: "8467219900",
-        uk: "Дрилі та шуруповерти електричні та акумуляторні ручні",
-        en: "Drills of all kinds, for working in the hand, with self-contained electric motor",
-        pl: "Wiertarki wszelkiego rodzaju, do pracy ręcznej, z wbudowanym silnikiem elektrycznym (wiertarko-wkrętarki)",
-        de: "Bohrmaschinen aller Art, handgeführt, mit eingebautem Elektromotor (Akkuschrauber)",
-        kw: "дриль шуруповерт перфоратор електроінструмент wiertarka drill bohrmaschine akkuschrauber"
+        digits: "33042000", taric: "3304200000",
+        uk: "Засоби для макіяжу очей",
+        en: "Eye make-up preparations",
+        pl: "Preparaty do makijażu oczu",
+        de: "Schminkmittel für die Augen",
+        synonyms: ["туш", "туш для вій", "тіні для повік", "підводка", "олівець для очей", "mascara", "eyeshadow", "tusz do rzęs", "wimperntusche"]
       },
       {
-        digits: "82055980", taric: "8205598000",
-        uk: "Інструменти ручні (викрутки, молотки, ключі, набори інструментів)",
-        en: "Hand tools (including glaziers' diamonds), not elsewhere specified or included",
-        pl: "Narzędzia ręczne, gdzie indziej niewymienione ani niewłączone (zestawy narzędzi, klucze, śrubokręty)",
-        de: "Handwerkzeuge, anderweit weder genannt noch inbegriffen (Werkzeugsätze, Schraubendreher, Schlüssel)",
-        kw: "інструмент набір інструментів викрутка молоток ключ narzędzia ręczne hand tools handwerkzeug"
+        digits: "33051000", taric: "3305100000",
+        uk: "Шампуні",
+        en: "Shampoos",
+        pl: "Szampony",
+        de: "Shampoos",
+        synonyms: ["шампунь", "шампуні", "shampoo", "szampon"]
       },
       {
-        digits: "95030070", taric: "9503007000",
-        uk: "Іграшки дитячі, конструктори, ляльки та набори іграшок",
-        en: "Other toys, put up in sets or outfits (construction sets, dolls, children's toys)",
-        pl: "Pozostałe zabawki, pakowane w zestawy lub komplety (klocki konstrukcyjne, lalki, zabawki dla dzieci)",
-        de: "Anderes Spielzeug, in Zusammenstellungen oder Aufmachungen (Baukästen, Puppen, Kinderspielzeug)",
-        kw: "іграшки игрушки дитячі іграшки конструктор лего лялька zabawki toys spielzeug lego"
+        digits: "33059000", taric: "3305900090",
+        uk: "Засоби для волосся інші (бальзами, маски, фарби для волосся, лаки)",
+        en: "Preparations for use on the hair, n.e.s.",
+        pl: "Preparaty do włosów, gdzie indziej niewymienione",
+        de: "Zubereitungen für die Haarpflege, anderweit weder genannt noch inbegriffen",
+        synonyms: ["бальзам для волосся", "маска для волосся", "фарба для волосся", "кондиціонер для волосся", "hair dye", "hair mask", "farba do włosów", "haarfärbemittel"]
       },
       {
-        digits: "48191000", taric: "4819100000",
-        uk: "Коробки та ящики з гофрованого паперу або картону",
-        en: "Cartons, boxes and cases, of corrugated paper or paperboard",
-        pl: "Kartony, pudła i pudełka, z tektury falistej",
-        de: "Schachteln, Kartons und Kästen, aus Wellpapier oder Wellpappe",
-        kw: "коробка картонна коробка гофротара упаковка karton cardboard box wellpappe"
+        digits: "33061000", taric: "3306100000",
+        uk: "Засоби для чищення зубів (зубна паста та зубний порошок)",
+        en: "Dentifrices",
+        pl: "Środki do czyszczenia zębów",
+        de: "Zahnputzmittel",
+        synonyms: ["зубна паста", "паста зубна", "зубний порошок", "toothpaste", "pasta do zębów", "zahnpasta"]
+      },
+      {
+        digits: "34011100", taric: "3401110000",
+        uk: "Мило та поверхнево-активні органічні продукти і засоби у вигляді брусків, шматків або формованих виробів, туалетні (включаючи продукти з лікувальними властивостями)",
+        en: "Soap and organic surface-active products and preparations, in the form of bars, cakes, moulded pieces or shapes, and paper, wadding, felt and nonwovens, impregnated, coated or covered with soap or detergent, for toilet use (including medicated products)",
+        pl: "Mydło i organiczne produkty i preparaty powierzchniowo czynne, w postaci sztabek, kawałków lub formowanych wyrobów, toaletowe (włączając produkty lecznicze)",
+        de: "Seifen und organische grenzflächenaktive Stoffe und Zubereitungen, in Form von Riegeln, Stücken oder geformten Stücken, für die Körperpflege (einschließlich solcher mit medizinischen Wirkstoffen)",
+        synonyms: ["мило", "туалетне мило", "рідке мило", "soap", "mydło", "seife"]
+      },
+      {
+        digits: "34025090", taric: "3402509000",
+        uk: "Засоби мийні та засоби для чищення, розфасовані для роздрібної торгівлі, інші",
+        en: "Washing preparations and cleaning preparations, put up for retail sale, n.e.s.",
+        pl: "Preparaty piorące i preparaty czyszczące, pakowane do sprzedaży detalicznej, gdzie indziej niewymienione",
+        de: "Zubereitete Waschmittel und zubereitete Reinigungsmittel, in Aufmachungen für den Einzelverkauf, anderweit weder genannt noch inbegriffen",
+        synonyms: ["пральний порошок", "гель для прання", "капсули для прання", "мийний засіб", "засіб для посуду", "detergent", "washing powder", "proszek do prania", "waschmittel"]
+      },
+      {
+        digits: "96190081", taric: "9619008100",
+        uk: "Підгузки та пелюшки дитячі, з будь-яких матеріалів",
+        en: "Napkins and napkin liners for babies, of any material",
+        pl: "Pieluszki i wkładki do pieluszek dla niemowląt, z dowolnego materiału",
+        de: "Windeln und Windeleinlagen für Kleinkinder, aus Spinnstoffen oder anderen Stoffen",
+        synonyms: ["підгузки", "памперси", "пелюшки", "pampers", "diapers", "pieluchy", "windeln"]
+      },
+      {
+        digits: "34011900", taric: "3401190000",
+        uk: "Мило, поверхнево-активні органічні продукти та засоби, папір, вата, повсть та неткані матеріали, просочені або покриті милом чи мийним засобом (включаючи вологі серветки)",
+        en: "Soap and organic surface-active products and preparations, and paper, wadding, felt and nonwovens, impregnated, coated or covered with soap or detergent, n.e.s.",
+        pl: "Mydło, organiczne produkty i preparaty powierzchniowo czynne oraz papier, wata, filc i włókniny, impregnowane, powleczone lub pokryte mydłem lub detergentem, gdzie indziej niewymienione",
+        de: "Seifen und organische grenzflächenaktive Stoffe und Zubereitungen sowie Papier, Watte, Filz und Vliesstoffe, mit Seife oder Reinigungsmitteln getränkt, bestrichen oder überzogen, anderweit weder genannt noch inbegriffen",
+        synonyms: ["вологі серветки", "серветки вологі", "wet wipes", "chusteczki nawilżane", "feuchttücher"]
+      },
+      {
+        digits: "21069098", taric: "2106909855",
+        uk: "Харчові продукти, в іншому місці не зазначені (включаючи дієтичні добавки, вітамінні комплекси та спортивне харчування)",
+        en: "Food preparations, n.e.s.",
+        pl: "Przetwory spożywcze, gdzie indziej niewymienione",
+        de: "Lebensmittelzubereitungen, anderweit weder genannt noch inbegriffen",
+        synonyms: ["вітаміни", "бади", "дієтичні добавки", "омега", "магній", "протеїн", "колаген", "vitamins", "supplements", "witaminy", "suplementy"]
+      },
+      {
+        digits: "90189010", taric: "9018901000",
+        uk: "Прилади та апарати для вимірювання кров'яного тиску",
+        en: "Instruments and apparatus for measuring blood pressure",
+        pl: "Przyrządy i aparatura do pomiaru ciśnienia krwi",
+        de: "Instrumente und Apparate zum Messen des Blutdrucks",
+        synonyms: ["тонометр", "вимірювач тиску", "blood pressure monitor", "ciśnieniomierz", "blutdruckmessgerät"]
+      },
+      {
+        digits: "90192000", taric: "9019200000",
+        uk: "Апаратура для озонової, кисневої та аерозольної терапії, штучного дихання або інша терапевтична дихальна апаратура",
+        en: "Ozone therapy, oxygen therapy, aerosol therapy, artificial respiration or other therapeutic respiration apparatus",
+        pl: "Aparatura do ozonoterapii, tlenoterapii, aerozoloterapii, sztucznego oddychania lub pozostała aparatura do terapii oddechowej",
+        de: "Apparate und Geräte für Ozontherapie, Sauerstofftherapie oder Aerosoltherapie, Beatmungsapparate zum Wiederbeleben und andere Apparate und Geräte für Atmungstherapie",
+        synonyms: ["інгалятор", "небулайзер", "кисневий концентратор", "inhaler", "nebulizer", "inhalator"]
+      },
+      {
+        digits: "30059010", taric: "3005901000",
+        uk: "Вата та вироби з вати, просочені або покриті фармацевтичними речовинами чи розфасовані для роздрібної торгівлі для застосування у медицині, хірургії, стоматології або ветеринарії",
+        en: "Wadding and articles of wadding, impregnated or coated with pharmaceutical substances or put up in forms or packings for retail sale for medical, surgical, dental or veterinary purposes",
+        pl: "Wata i artykuły z waty, impregnowane lub powleczone substancjami farmaceutycznymi lub pakowane do sprzedaży detalicznej do celów medycznych, chirurgicznych, dentystycznych lub weterynaryjnych",
+        de: "Watte und Waren aus Watte, mit pharmazeutischen Stoffen getränkt oder überzogen oder in Aufmachungen für den Einzelverkauf zu medizinischen, chirurgischen, zahnärztlichen oder tierärztlichen Zwecken",
+        synonyms: ["бинт", "турнікет", "джгут", "аптечка", "марля", "вата", "bandage", "tourniquet", "bandaż", "opaska uciskowa", "verband"]
+      },
+      {
+        digits: "30051000", taric: "3005100000",
+        uk: "Перев'язувальні матеріали липкі та інші вироби, що мають липкий шар",
+        en: "Adhesive dressings and other articles having an adhesive layer",
+        pl: "Opatrunki przylepne i pozostałe artykuły mające warstwę przylepną",
+        de: "Haftverbände und andere Waren mit Klebeschicht",
+        synonyms: ["пластир", "лейкопластир", "медичний пластир", "plaster", "band-aid", "plastry", "pflaster"]
+      },
+      {
+        digits: "90041091", taric: "9004109100",
+        uk: "Окуляри сонцезахисні з лінзами з пластмас",
+        en: "Sunglasses with lenses of plastics",
+        pl: "Okulary przeciwsłoneczne z soczewkami z tworzyw sztucznych",
+        de: "Sonnenbrillen mit Gläsern aus Kunststoff",
+        synonyms: ["окуляри", "сонцезахисні окуляри", "тактичні окуляри", "sunglasses", "okulary", "sonnenbrille"]
+      },
+
+      // --- TOOLS, AUTO PARTS & HARDWARE ---
+      {
+        digits: "84672110", taric: "8467211000",
+        uk: "Дрилі всіх видів, ручні з вбудованим електричним двигуном, здатні працювати без зовнішнього джерела живлення",
+        en: "Drills of all kinds, for working in the hand, with self-contained electric motor, capable of operation without an external source of power",
+        pl: "Wiertarki wszelkiego rodzaju, do pracy ręcznej, z wbudowanym silnikiem elektrycznym, zdolne do pracy bez zewnętrznego źródła zasilania",
+        de: "Bohrmaschinen aller Art, handgeführt, mit eingebautem Elektromotor, die ohne externe Energiequelle betrieben werden können",
+        synonyms: ["шуруповерт", "дриль", "акумуляторний дриль", "гайковерт", "drill", "cordless drill", "wkrętarka", "wiertarka", "akkuschrauber"]
+      },
+      {
+        digits: "84672951", taric: "8467295100",
+        uk: "Шліфувальні машини кутові, ручні з вбудованим електричним двигуном",
+        en: "Angle grinders, for working in the hand, with self-contained electric motor",
+        pl: "Szlifierki kątowe, do pracy ręcznej, z wbudowanym silnikiem elektrycznym",
+        de: "Winkelschleifer, handgeführt, mit eingebautem Elektromotor",
+        synonyms: ["болгарка", "кутова шліфмашина", "кшм", "шліфмашина", "angle grinder", "szlifierka kątowa", "winkelschleifer"]
+      },
+      {
+        digits: "82054000", taric: "8205400000",
+        uk: "Викрутки",
+        en: "Screwdrivers",
+        pl: "Śrubokręty",
+        de: "Schraubenzieher",
+        synonyms: ["викрутка", "набір викруток", "отвертка", "screwdriver", "śrubokręt", "schraubenzieher"]
+      },
+      {
+        digits: "82041100", taric: "8204110000",
+        uk: "Ключі гайкові ручні (включаючи ключі динамометричні, але крім розвідних), нерозвідні",
+        en: "Hand-operated spanners and wrenches (including torque meter wrenches but not including tap wrenches), non-adjustable",
+        pl: "Klucze maszynowe ręczne (włączając klucze dynamometryczne, ale z wył. pokręteł do gwintowników), nie nastawne",
+        de: "Schraubenschlüssel, von Hand zu betätigen (einschließlich Drehmomentschlüssel, ausgenommen Windeisen), nicht verstellbar",
+        synonyms: ["ключ гайковий", "гайковий ключ", "набір ключів", "тріскачка", "wrench", "spanner", "klucz", "schraubenschlüssel"]
+      },
+      {
+        digits: "73181491", taric: "7318149100",
+        uk: "Гвинти самонарізні з чорних металів, з повною різьбою (крім гвинтів із корозійностійкої сталі)",
+        en: "Self-tapping screws, of iron or steel, spaced thread (excl. of stainless steel)",
+        pl: "Wkręty samogwintujące, z żeliwa lub stali, z gwintem rzadkim (z wył. ze stali nierdzewnej)",
+        de: "Blechschrauben, aus Eisen oder Stahl, mit Grobgewinde (ausg. aus nicht rostendem Stahl)",
+        synonyms: ["саморізи", "шурупи", "гвинти", "кріплення", "screws", "wkręty", "schrauben"]
+      },
+      {
+        digits: "39191080", taric: "3919108090",
+        uk: "Плити, листи, плівка, фольга, стрічка, смуга та інші плоскі форми з пластмас, самоклейні, у рулонах завширшки не більш як 20 см, інші",
+        en: "Self-adhesive plates, sheets, film, foil, tape, strip and other flat shapes, of plastics, in rolls of a width not exceeding 20 cm, n.e.s.",
+        pl: "Samoprzylepne płyty, arkusze, folia, taśma, pasy i pozostałe płaskie kształty, z tworzyw sztucznych, w rolkach o szerokości nieprzekraczającej 20 cm, gdzie indziej niewymienione",
+        de: "Selbstklebende Tafeln, Platten, Folien, Filme, Bänder, Streifen und andere flache Erzeugnisse, aus Kunststoffen, in Rollen mit einer Breite von 20 cm oder weniger, anderweit weder genannt noch inbegriffen",
+        synonyms: ["скотч", "ізострічка", "клейка стрічка", "армований скотч", "tape", "duct tape", "taśma klejąca", "klebeband"]
+      },
+      {
+        digits: "39201028", taric: "3920102899",
+        uk: "Плити, листи, плівка, фольга та смуги інші з полімерів етилену, непористі, завтовшки не більш як 0,125 мм",
+        en: "Plates, sheets, film, foil and strip, of non-cellular polymers of ethylene, not reinforced, laminated, supported or similarly combined with other materials, without backing, of a thickness not exceeding 0,125 mm",
+        pl: "Płyty, arkusze, folia, taśma i pasy, z niekomórkowych polimerów etylenu, niewzmocnione, nielaminowane, niepodparte ani niepołączone podobnie z innymi materiałami, bez podłoża, o grubości nieprzekraczającej 0,125 mm",
+        de: "Tafeln, Platten, Folien, Filme, Bänder und Streifen, aus nichtzellulären Polymeren des Ethylens, weder verstärkt noch geschichtet, unterlegt oder in ähnlicher Weise mit anderen Stoffen verbunden, ohne Unterlage, mit einer Dicke von 0,125 mm oder weniger",
+        synonyms: ["стрейч-плівка", "стрейч", "плівка пакувальна", "харчова плівка", "stretch film", "folia stretch", "stretchfolie"]
+      },
+      {
+        digits: "32141010", taric: "3214101000",
+        uk: "Замазки скляні, замазки садові, цементи смоляні, ущільнювальні суміші та інші мастики",
+        en: "Glaziers' putty, grafting putty, resin cements, caulking compounds and other mastics",
+        pl: "Kit szklarski, kit ogrodniczy, cementy żywiczne, masy uszczelniające i pozostałe mastyksy",
+        de: "Glaserkitt, Harzzement und andere Kitte; Spachtelmassen für Malerarbeiten",
+        synonyms: ["герметик", "силікон", "монтажна піна", "мастика", "шпаклівка", "sealant", "silicone", "uszczelniacz", "dichtstoff"]
+      },
+      {
+        digits: "38249996", taric: "3824999699",
+        uk: "Продукти та препарати хімічні хімічної або суміжних з нею галузей промисловості, в іншому місці не зазначені, інші",
+        en: "Chemical products and preparations of the chemical or allied industries, n.e.s.",
+        pl: "Produkty chemiczne i preparaty przemysłu chemicznego lub przemysłów pokrewnych, gdzie indziej niewymienione",
+        de: "Chemische Erzeugnisse und Zubereitungen der chemischen Industrie oder verwandter Industrien, anderweit weder genannt noch inbegriffen",
+        synonyms: ["термопаста", "термопрокладка", "очищувач", "хімія", "thermal paste", "pasta termoprzewodząca", "wärmeleitpaste"]
+      },
+      {
+        digits: "87083091", taric: "8708309100",
+        uk: "Гальма та сервогальма і їх частини, для дискових гальм, для моторних транспортних засобів товарних позицій 8701–8705",
+        en: "Brakes and servo-brakes and parts thereof, for disc brakes, for motor vehicles of headings 8701 to 8705",
+        pl: "Hamulce i hamulce ze wspomaganiem oraz ich części, do hamulców tarczowych, do pojazdów silnikowych objętych pozycjami od 8701 do 8705",
+        de: "Bremsen und Servobremsen sowie Teile davon, für Scheibenbremsen, für Kraftfahrzeuge der Positionen 8701 bis 8705",
+        synonyms: ["гальмівні колодки", "гальмівні диски", "колодки", "тормозные колодки", "brake pads", "brake discs", "klocki hamulcowe", "bremsbeläge"]
+      },
+      {
+        digits: "84212300", taric: "8421230090",
+        uk: "Обладнання та пристрої для фільтрування мастил або палива у двигунах внутрішнього згоряння",
+        en: "Oil or petrol-filters for internal combustion engines",
+        pl: "Filtry oleju lub paliwa do silników spalinowych",
+        de: "Öl- oder Kraftstofffilter für Verbrennungsmotoren",
+        synonyms: ["фільтр масляний", "фільтр паливний", "масляний фільтр", "паливний фільтр", "oil filter", "fuel filter", "filtr oleju", "ölfilter"]
+      },
+      {
+        digits: "84213100", taric: "8421310000",
+        uk: "Фільтри повітряні вхідні для двигунів внутрішнього згоряння",
+        en: "Intake air filters for internal combustion engines",
+        pl: "Filtry powietrza dolotowego do silników spalinowych",
+        de: "Luftansaugfilter für Verbrennungsmotoren",
+        synonyms: ["фільтр повітряний", "повітряний фільтр", "фільтр салону", "air filter", "filtr powietrza", "luftfilter"]
+      },
+      {
+        digits: "84821090", taric: "8482109000",
+        uk: "Підшипники кулькові (крім підшипників з найбільшим зовнішнім діаметром не більш як 30 мм)",
+        en: "Ball bearings (excl. with greatest external diameter <= 30 mm)",
+        pl: "Łożyska kulkowe (z wył. o największej średnicy zewnętrznej <= 30 mm)",
+        de: "Kugellager (ausg. mit einem größten äußeren Durchmesser von 30 mm oder weniger)",
+        synonyms: ["підшипник", "підшипники", "ступичний підшипник", "bearing", "ball bearing", "łożysko", "kugellager"]
+      },
+      {
+        digits: "85395200", taric: "8539520000",
+        uk: "Лампи світлодіодні (LED)",
+        en: "Light-emitting diode (LED) lamps",
+        pl: "Lampy z diodami elektroluminescencyjnymi (LED)",
+        de: "Leuchtdioden-(LED-)Lampen",
+        synonyms: ["лампочки", "лед лампочки", "світлодіодна лампа", "led лампи", "led bulbs", "żarówki led", "led-lampen"]
+      },
+
+      // --- TOYS, BABY GEAR, STATIONERY & SPORTS ---
+      {
+        digits: "95030035", taric: "9503003500",
+        uk: "Набори конструкторів та іграшки конструкторські з пластмас (крім масштабних моделей для складання)",
+        en: "Construction sets and constructional toys, of plastics (excl. scale model assembly kits)",
+        pl: "Zestawy konstrukcyjne i zabawki konstrukcyjne, z tworzyw sztucznych (z wył. zestawów do składania modeli w zmniejszonej skali)",
+        de: "Baukästen und Konstruktionsspielzeug, aus Kunststoffen (ausg. Bausätze für maßstabgetreu verkleinerte Modelle)",
+        synonyms: ["конструктор", "лего", "lego", "іграшка конструктор", "construction set", "klocki", "baukasten"]
+      },
+      {
+        digits: "95030021", taric: "9503002100",
+        uk: "Ляльки, що зображують тільки людей",
+        en: "Dolls representing only human beings",
+        pl: "Lalki przedstawiające wyłącznie istoty ludzkie",
+        de: "Puppen, nur menschliche Wesen darstellend",
+        synonyms: ["лялька", "барбі", "пупс", "ляльки", "doll", "barbie", "lalka", "puppe"]
+      },
+      {
+        digits: "95030041", taric: "9503004100",
+        uk: "Іграшки, що зображують тварин або інших істот, крім людей, набивні (м'які іграшки)",
+        en: "Toys representing animals or non-human creatures, stuffed",
+        pl: "Zabawki przedstawiające zwierzęta lub istoty inne niż ludzie, wypchane",
+        de: "Spielzeug, Tiere oder nichtmenschliche Wesen darstellend, gefüllt",
+        synonyms: ["м'яка іграшка", "плюшевий ведмедик", "плюшева іграшка", "plush toy", "stuffed toy", "pluszak", "plüschtier"]
+      },
+      {
+        digits: "87150010", taric: "8715001000",
+        uk: "Коляски дитячі",
+        en: "Baby carriages",
+        pl: "Wózki dziecięce",
+        de: "Kinderwagen",
+        synonyms: ["коляска", "дитяча коляска", "візочок", "прогулянкова коляска", "stroller", "baby carriage", "wózek dziecięcy", "kinderwagen"]
+      },
+      {
+        digits: "94018000", taric: "9401800000",
+        uk: "Меблі для сидіння інші (включаючи дитячі автомобільні крісла та стільчики для годування)",
+        en: "Seats, n.e.s.",
+        pl: "Siedziska, gdzie indziej niewymienione",
+        de: "Sitzmöbel, anderweit weder genannt noch inbegriffen",
+        synonyms: ["автокрісло", "дитяче автокрісло", "стільчик для годування", "car seat", "fotelik samochodowy", "kindersitz"]
+      },
+      {
+        digits: "87120030", taric: "8712003090",
+        uk: "Велосипеди двоколісні без двигуна (крім велосипедів без шарикопідшипників)",
+        en: "Bicycles, not motorised (excl. without ball bearings)",
+        pl: "Rowery dwukołowe bez silnika (z wył. bez łożysk kulkowych)",
+        de: "Zweiräder, ohne Motor (ausg. ohne Kugellager)",
+        synonyms: ["велосипед", "велик", "ровер", "гірський велосипед", "bicycle", "bike", "rower", "fahrrad"]
+      },
+      {
+        digits: "95030010", taric: "9503001000",
+        uk: "Триколісні велосипеди, самокати, педальні автомобілі та аналогічні іграшки на колесах; коляски для ляльок",
+        en: "Tricycles, scooters, pedal cars and similar wheeled toys; dolls' carriages",
+        pl: "Rowery trzykołowe, hulajnogi, samochody napędzane pedałami i podobne zabawki na kołach; wózki dla lalek",
+        de: "Dreiräder, Roller, Tretautos und ähnliche Spielfahrzeuge; Puppenwagen",
+        synonyms: ["самокат", "дитячий самокат", "беговел", "толокар", "scooter", "kick scooter", "hulajnoga", "tretroller"]
+      },
+      {
+        digits: "49019900", taric: "4901990000",
+        uk: "Друковані книги, брошури, листівки та аналогічні друковані матеріали (крім тих, що виходять окремими аркушами, та словників)",
+        en: "Printed books, brochures, leaflets and similar printed matter (excl. those in single sheets, and dictionaries, encyclopaedias, periodicals and children's picture, drawing or colouring books)",
+        pl: "Książki, broszury, ulotki i podobne materiały drukowane (z wył. w pojedynczych arkuszach oraz słowników i encyklopedii)",
+        de: "Bücher, Broschüren, Flugblätter und ähnliche Drucke (ausg. in losen Bogen sowie Wörterbücher und Enzyklopädien)",
+        synonyms: ["книги", "книга", "підручники", "посібник", "література", "books", "textbooks", "książki", "bücher"]
+      },
+      {
+        digits: "48202000", taric: "4820200000",
+        uk: "Зошити",
+        en: "Exercise books",
+        pl: "Zeszyty",
+        de: "Schreibhefte",
+        synonyms: ["зошити", "зошит", "блокнот", "щоденник", "канцтовари", "notebooks", "exercise books", "zeszyty", "hefte"]
+      },
+      {
+        digits: "96081010", taric: "9608101000",
+        uk: "Ручки кулькові з рідким чорнилом (ролери)",
+        en: "Ball-point pens with liquid ink (rolling ball pens)",
+        pl: "Długopisy z płynnym tuszem (pióra kulkowe)",
+        de: "Kugelschreiber mit flüssiger Tinte (Tintenkugelschreiber)",
+        synonyms: ["ручки", "ручка кулькова", "олівці", "фломастери", "маркери", "pens", "ballpoint pen", "długopisy", "kugelschreiber"]
+      },
+      {
+        digits: "95066200", taric: "9506620000",
+        uk: "М'ячі надувні (включаючи футбольні, волейбольні та баскетбольні)",
+        en: "Inflatable balls",
+        pl: "Piłki nadmuchiwane",
+        de: "Aufblasbare Bälle",
+        synonyms: ["м'яч", "футбольний м'яч", "волейбольний м'яч", "баскетбольний м'яч", "ball", "football", "piłka", "ball"]
+      },
+      {
+        digits: "95069190", taric: "9506919000",
+        uk: "Інвентар та обладнання для занять загальною фізичною підготовкою, гімнастикою або легкою атлетикою, інші",
+        en: "Articles and equipment for general physical exercise, gymnastics or athletics, n.e.s.",
+        pl: "Artykuły i sprzęt do ogólnych ćwiczeń fizycznych, gimnastyki lub lekkoatletyki, gdzie indziej niewymienione",
+        de: "Geräte und Ausrüstungsgegenstände für die allgemeine körperliche Ertüchtigung, Gymnastik oder Leichtathletik, anderweit weder genannt noch inbegriffen",
+        synonyms: ["гантелі", "тренажери", "гирі", "штанга", "фітнес інвентар", "dumbbells", "fitness equipment", "hantle", "hanteln"]
+      },
+      {
+        digits: "95071000", taric: "9507100000",
+        uk: "Вудки рибальські",
+        en: "Fishing rods",
+        pl: "Wędki",
+        de: "Angelruten",
+        synonyms: ["вудка", "спінінг", "вудилище", "рибальські снасті", "fishing rod", "wędka", "angelrute"]
       }
     ];
 
@@ -1872,13 +2305,13 @@
      * ============================================================================
      */
     const WCO_CSV_URLS = [
-      'https://cdn.jsdelivr.net/gh/datasets/harmonized-system@main/data/harmonized-system.csv',
-      'https://raw.githubusercontent.com/datasets/harmonized-system/main/data/harmonized-system.csv'
+      'https://raw.githubusercontent.com/datasets/harmonized-system/main/data/harmonized-system.csv',
+      'https://cdn.jsdelivr.net/gh/datasets/harmonized-system@main/data/harmonized-system.csv'
     ];
     const TARIFFNUMBER_YEAR = '2026';
-    const WCO_CACHE_KEY = 'meest_wco_hs_v2';
-    const TRANS_CACHE_KEY = 'meest_trans_v2';
-    const TARIFF_CACHE_KEY = 'meest_tariff_v2';
+    const WCO_CACHE_KEY = 'meest_wco_hs_v3';
+    const TRANS_CACHE_KEY = 'meest_trans_v3';
+    const TARIFF_VERBATIM_CACHE_KEY = 'tn_verbatim_2026_v3';
 
     let currentLang = 'uk';
     let wcoDataset = [];
@@ -1886,13 +2319,13 @@
     let isWcoLoaded = false;
 
     let translationCache = {};
-    let tariffLiveCache = {};
+    let tariffVerbatimCache = {};
     try {
       translationCache = JSON.parse(localStorage.getItem(TRANS_CACHE_KEY) || '{}');
-      tariffLiveCache = JSON.parse(localStorage.getItem(TARIFF_CACHE_KEY) || '{}');
+      tariffVerbatimCache = JSON.parse(localStorage.getItem(TARIFF_VERBATIM_CACHE_KEY) || '{}');
     } catch (e) {
       translationCache = {};
-      tariffLiveCache = {};
+      tariffVerbatimCache = {};
     }
 
     let isProgrammaticUpdate = false;
@@ -1901,6 +2334,7 @@
     let activeRequestToken = 0;
     let activeSpinnerCount = 0;
     let spinnerSafetyTimer = null;
+    let activeDropdownIndex = -1;
 
     // DOM References
     const hsCodeInput = document.getElementById('hsCodeInput');
@@ -1912,6 +2346,9 @@
     const trilingualResultCard = document.getElementById('trilingualResultCard');
     const levelsBar = document.getElementById('levelsBar');
     const tariffNumberExternalLink = document.getElementById('tariffNumberExternalLink');
+    const verifiedExactBadge = document.getElementById('verifiedExactBadge');
+    const copyNoSpacesBtn = document.getElementById('copyNoSpacesBtn');
+    const copyFullPathBtn = document.getElementById('copyFullPathBtn');
     const resTextUk = document.getElementById('resTextUk');
     const resTextEn = document.getElementById('resTextEn');
     const resTextPl = document.getElementById('resTextPl');
@@ -1923,19 +2360,216 @@
 
     /**
      * ============================================================================
-     * 5. FORMATTING, NORMALIZATION & CLIPBOARD UTILITIES
+     * 5. UNICODE WORD-BOUNDARY & SCRIPT-AWARE TOKENIZER (PREVENTS FALSE SUBSTRINGS)
+     * ============================================================================
+     */
+    const STOP_WORDS = new Set([
+      'та', 'і', 'й', 'в', 'у', 'з', 'із', 'зі', 'до', 'на', 'для', 'від', 'по', 'при', 'або', 'чи', 'не', 'як', 'що', 'їх', 'інші', 'інших', 'інше',
+      'and', 'or', 'of', 'the', 'a', 'an', 'in', 'on', 'for', 'to', 'with', 'without', 'by', 'from', 'other', 'not', 'elsewhere', 'specified', 'incl', 'excl',
+      'i', 'w', 'z', 'ze', 'do', 'na', 'dla', 'od', 'po', 'przy', 'lub', 'albo', 'nie', 'jak', 'co', 'ich', 'inne', 'pozostałe',
+      'und', 'oder', 'der', 'die', 'das', 'den', 'dem', 'des', 'in', 'im', 'an', 'auf', 'für', 'zu', 'zur', 'zum', 'mit', 'ohne', 'von', 'vom', 'aus', 'andere'
+    ]);
+
+    function detectScript(str) {
+      const s = String(str || '');
+      const hasCyr = /\p{Script=Cyrillic}/u.test(s);
+      const hasLat = /\p{Script=Latin}/u.test(s);
+      if (hasCyr && hasLat) return 'mixed';
+      if (hasCyr) return 'cyrillic';
+      if (hasLat) return 'latin';
+      return 'other';
+    }
+
+    function tokenize(str) {
+      const cleaned = String(str || '')
+        .toLowerCase()
+        .replace(/['’ʼ`]/g, '')
+        .replace(/[^\p{L}\p{N}]+/gu, ' ')
+        .trim();
+      if (!cleaned) return [];
+      return cleaned.split(/\s+/).filter(Boolean);
+    }
+
+    function tokenizeKeywords(str) {
+      return tokenize(str).filter(tok => tok.length >= 2 && !STOP_WORDS.has(tok));
+    }
+
+    /**
+     * Evaluates strict script-aware & word-boundary-safe text match against a candidate item.
+     * Prevents e.g. Cyrillic "сало" from ever matching Latin "salonu", and prevents mid-word hits.
+     */
+    function scoreCatalogItemByQuery(queryRaw, item) {
+      const qTokens = tokenize(queryRaw);
+      if (qTokens.length === 0) return { score: 0, matchQuality: 'none', matchedSynonym: '' };
+
+      const qKeywords = qTokens.filter(t => !STOP_WORDS.has(t));
+      const activeTokens = qKeywords.length > 0 ? qKeywords : qTokens;
+      const qPhrase = activeTokens.join(' ');
+      const qScript = detectScript(qPhrase);
+
+      // Build script-segregated word sets for official descriptions and synonyms
+      const officialTexts = [item.uk, item.en, item.pl, item.de].filter(Boolean);
+      const synonymTexts = Array.isArray(item.synonyms) ? item.synonyms.filter(Boolean) : [];
+
+      const cyrOfficialWords = new Set();
+      const latOfficialWords = new Set();
+      officialTexts.forEach(txt => {
+        tokenize(txt).forEach(w => {
+          const sc = detectScript(w);
+          if (sc === 'cyrillic') cyrOfficialWords.add(w);
+          else if (sc === 'latin') latOfficialWords.add(w);
+        });
+      });
+
+      const cyrSynPhrases = [];
+      const latSynPhrases = [];
+      const cyrSynWords = new Set();
+      const latSynWords = new Set();
+
+      synonymTexts.forEach(syn => {
+        const normSyn = tokenize(syn).join(' ');
+        if (!normSyn) return;
+        const sc = detectScript(normSyn);
+        if (sc === 'cyrillic') {
+          cyrSynPhrases.push(normSyn);
+          tokenize(normSyn).forEach(w => cyrSynWords.add(w));
+        } else if (sc === 'latin') {
+          latSynPhrases.push(normSyn);
+          tokenize(normSyn).forEach(w => latSynWords.add(w));
+        } else {
+          cyrSynPhrases.push(normSyn);
+          latSynPhrases.push(normSyn);
+          tokenize(normSyn).forEach(w => {
+            cyrSynWords.add(w);
+            latSynWords.add(w);
+          });
+        }
+      });
+
+      // 1. Exact full synonym phrase match (e.g., "сало", "згущене молоко", "павербанк")
+      const relevantSynPhrases = qScript === 'cyrillic' ? cyrSynPhrases : (qScript === 'latin' ? latSynPhrases : [...cyrSynPhrases, ...latSynPhrases]);
+      for (const synPhrase of relevantSynPhrases) {
+        if (synPhrase === qPhrase) {
+          return { score: 420, matchQuality: 'exact', matchedSynonym: synPhrase };
+        }
+      }
+
+      // 2. Token-by-token word-boundary scoring within the SAME script
+      let totalScore = 0;
+      let matchedTokens = 0;
+      let hasExactFullWord = false;
+      let hasSynonymHit = false;
+      let matchedSynonymLabel = '';
+
+      for (const qt of activeTokens) {
+        const tScript = detectScript(qt);
+        const targetOfficialWords = tScript === 'cyrillic' ? cyrOfficialWords : (tScript === 'latin' ? latOfficialWords : new Set([...cyrOfficialWords, ...latOfficialWords]));
+        const targetSynWords = tScript === 'cyrillic' ? cyrSynWords : (tScript === 'latin' ? latSynWords : new Set([...cyrSynWords, ...latSynWords]));
+        const targetSynPhrases = tScript === 'cyrillic' ? cyrSynPhrases : (tScript === 'latin' ? latSynPhrases : [...cyrSynPhrases, ...latSynPhrases]);
+
+        let tokenBestScore = 0;
+
+        // A. Exact full word match in official description
+        if (targetOfficialWords.has(qt)) {
+          tokenBestScore = Math.max(tokenBestScore, 160);
+          hasExactFullWord = true;
+        }
+
+        // B. Exact full word match in synonyms
+        if (targetSynWords.has(qt)) {
+          tokenBestScore = Math.max(tokenBestScore, 150);
+          hasExactFullWord = true;
+          hasSynonymHit = true;
+          if (!matchedSynonymLabel) matchedSynonymLabel = qt;
+        }
+
+        // C. Word-prefix match ONLY at word start (startsWith) and ONLY if token >= 4 chars (or >= 3 chars for single-word queries)
+        const minPrefixLen = activeTokens.length === 1 ? 3 : 4;
+        if (tokenBestScore === 0 && qt.length >= minPrefixLen) {
+          for (const ow of targetOfficialWords) {
+            if (ow.startsWith(qt) && ow.length - qt.length <= 6) {
+              tokenBestScore = Math.max(tokenBestScore, 95);
+            }
+          }
+          for (const sw of targetSynWords) {
+            if (sw.startsWith(qt) && sw.length - qt.length <= 6) {
+              tokenBestScore = Math.max(tokenBestScore, 105);
+              hasSynonymHit = true;
+              if (!matchedSynonymLabel) matchedSynonymLabel = sw;
+            }
+          }
+          for (const sp of targetSynPhrases) {
+            if (sp.startsWith(qt)) {
+              tokenBestScore = Math.max(tokenBestScore, 110);
+              hasSynonymHit = true;
+              if (!matchedSynonymLabel) matchedSynonymLabel = sp;
+            }
+          }
+        }
+
+        if (tokenBestScore > 0) {
+          matchedTokens++;
+          totalScore += tokenBestScore;
+        }
+      }
+
+      if (matchedTokens === 0) {
+        return { score: 0, matchQuality: 'none', matchedSynonym: '' };
+      }
+
+      // Bonus if all query tokens matched
+      if (matchedTokens === activeTokens.length) {
+        totalScore += 80;
+      }
+
+      // Determine honest badge classification
+      let matchQuality = 'name';
+      if (matchedTokens === activeTokens.length && hasExactFullWord) {
+        matchQuality = 'exact';
+      } else if (hasSynonymHit) {
+        matchQuality = 'synonym';
+      }
+
+      return {
+        score: totalScore,
+        matchQuality,
+        matchedSynonym: matchedSynonymLabel
+      };
+    }
+
+    function scoreEnglishTextAgainstWco(queryTokens, wcoDescription) {
+      if (!queryTokens.length || !wcoDescription) return 0;
+      const descWords = new Set(tokenize(wcoDescription));
+      let score = 0;
+      let matched = 0;
+
+      for (const qt of queryTokens) {
+        if (descWords.has(qt)) {
+          score += 120;
+          matched++;
+        } else if (qt.length >= 4) {
+          for (const dw of descWords) {
+            if (dw.startsWith(qt)) {
+              score += 75;
+              matched++;
+              break;
+            }
+          }
+        }
+      }
+
+      if (matched === 0) return 0;
+      if (matched === queryTokens.length) score += 60;
+      return score;
+    }
+
+    /**
+     * ============================================================================
+     * 6. FORMATTING & CLIPBOARD UTILITIES
      * ============================================================================
      */
     function normalizeDigits(str) {
       return String(str || '').replace(/\D/g, '').slice(0, 10);
-    }
-
-    function normalizeText(str) {
-      return String(str || '')
-        .toLowerCase()
-        .replace(/[^\p{L}\p{N}\s]/gu, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
     }
 
     function formatHsDigits(digits) {
@@ -1971,7 +2605,7 @@
       spinnerSafetyTimer = setTimeout(() => {
         activeSpinnerCount = 0;
         if (translatingSpinner) translatingSpinner.classList.remove('visible');
-      }, 2500);
+      }, 3500);
     }
 
     function hideEnrichmentSpinner(force = false) {
@@ -2003,10 +2637,6 @@
         showToast(s.toastEmpty);
         return;
       }
-      fallbackCopy(clean, s);
-    }
-
-    function fallbackCopy(clean, s) {
       const tempArea = document.createElement('textarea');
       tempArea.value = clean;
       tempArea.style.position = 'fixed';
@@ -2015,7 +2645,7 @@
       tempArea.select();
       try {
         document.execCommand('copy');
-        const preview = clean.length > 40 ? `${clean.slice(0, 40)}…` : clean;
+        const preview = clean.length > 42 ? `${clean.slice(0, 42)}…` : clean;
         showToast(`${s.toastCopied}${preview}`);
       } catch (e) {
         showToast(s.toastEmpty);
@@ -2024,7 +2654,7 @@
       }
     }
 
-    function saveCacheSafe(key, obj, maxKeys = 500) {
+    function saveCacheSafe(key, obj, maxKeys = 600) {
       try {
         const keys = Object.keys(obj);
         if (keys.length > maxKeys) {
@@ -2036,7 +2666,7 @@
 
     /**
      * ============================================================================
-     * 6. BACKGROUND WCO HS LOADER (3s TIMEOUT + LOCALSTORAGE CACHE)
+     * 7. BACKGROUND WCO HS LOADER (5,300+ CODES WITH LOCALSTORAGE CACHE)
      * ============================================================================
      */
     function parseCsvLine(line) {
@@ -2087,7 +2717,6 @@
     }
 
     async function loadWcoDatasetBackground() {
-      // 1. Instant load from localStorage (<10 ms on repeat visits)
       try {
         const cached = localStorage.getItem(WCO_CACHE_KEY);
         if (cached) {
@@ -2099,10 +2728,9 @@
         }
       } catch (e) {}
 
-      // 2. Silent background fetch with strict 3-second AbortController timeout
       for (const url of WCO_CSV_URLS) {
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 3000);
+        const timer = setTimeout(() => controller.abort(), 3500);
         try {
           const res = await fetch(url, { signal: controller.signal });
           clearTimeout(timer);
@@ -2138,15 +2766,106 @@
 
     /**
      * ============================================================================
-     * 7. PARALLEL TARIFFNUMBER.COM ENRICHMENT (3.5s STRICT TIMEOUT) + TRANSLATOR
+     * 8. ONLINE TRANSLATION (MYMEMORY + GOOGLE GTX) & TARIFFNUMBER.COM PARSER
      * ============================================================================
      */
+    function detectSourceLangForTranslation(text) {
+      const s = String(text || '').trim();
+      if (/[іїєґІЇЄҐ]/.test(s)) return 'uk';
+      if (/[а-яА-ЯёЁ]/.test(s)) return 'uk';
+      if (/[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/.test(s)) return 'pl';
+      if (/[äöüßÄÖÜ]/.test(s)) return 'de';
+      return currentLang === 'en' ? 'en' : currentLang;
+    }
+
+    async function translateViaMyMemory(text, sourceLang, targetLang) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3000);
+      try {
+        const pair = `${sourceLang}|${targetLang}`;
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(pair)}`;
+        const res = await fetch(url, { signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) return null;
+        const data = await res.json();
+        const translated = data && data.responseData && data.responseData.translatedText;
+        if (translated && !/MYMEMORY WARNING/i.test(translated)) {
+          return translated.trim();
+        }
+      } catch (e) {
+        clearTimeout(timer);
+      }
+      return null;
+    }
+
+    async function translateViaGoogleGtx(text, sourceLang, targetLang) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3000);
+      try {
+        const sl = sourceLang === 'auto' ? 'auto' : sourceLang;
+        const apiUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(text)}`;
+        const res = await fetch(apiUrl, { signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (Array.isArray(data) && Array.isArray(data[0])) {
+          const translated = data[0].map(part => (part && part[0]) ? part[0] : '').join('').trim();
+          if (translated) return translated;
+        }
+      } catch (e) {
+        clearTimeout(timer);
+      }
+      return null;
+    }
+
+    async function autoTranslate(text, sourceLang = 'auto', targetLang = 'uk') {
+      const clean = String(text || '').trim();
+      if (!clean) return '';
+      const resolvedSource = sourceLang === 'auto' ? detectSourceLangForTranslation(clean) : sourceLang;
+      if (resolvedSource === targetLang) return clean;
+
+      const cacheKey = `${resolvedSource}->${targetLang}:${clean.toLowerCase()}`;
+      if (translationCache[cacheKey]) {
+        return translationCache[cacheKey];
+      }
+
+      const translated = await raceFirstValid([
+        translateViaMyMemory(clean, resolvedSource, targetLang),
+        translateViaGoogleGtx(clean, resolvedSource, targetLang)
+      ]);
+
+      if (translated) {
+        translationCache[cacheKey] = translated;
+        saveCacheSafe(TRANS_CACHE_KEY, translationCache, 900);
+        return translated;
+      }
+
+      return clean;
+    }
+
+    async function getQuadlingualDescriptions(enText, existingUk = null, existingPl = null, existingDe = null) {
+      const [uk, pl, de] = await Promise.all([
+        existingUk ? Promise.resolve(existingUk) : autoTranslate(enText, 'en', 'uk'),
+        existingPl ? Promise.resolve(existingPl) : autoTranslate(enText, 'en', 'pl'),
+        existingDe ? Promise.resolve(existingDe) : autoTranslate(enText, 'en', 'de')
+      ]);
+
+      return {
+        uk: uk || enText,
+        en: enText,
+        pl: pl || enText,
+        de: de || enText
+      };
+    }
+
     function isValidTariffHtml(html) {
       return typeof html === 'string' &&
         html.length > 500 &&
         (html.includes('tariffnumber.com') ||
          html.includes('Combined Nomenclature') ||
          html.includes('Commodity Code') ||
+         html.includes('Zolltarifnummer') ||
+         html.includes('Kod CN') ||
          html.includes('TARIC'));
     }
 
@@ -2176,14 +2895,9 @@
     }
 
     async function fetchTariffNumberPageHtml(targetUrl) {
-      const cacheKey = targetUrl.toLowerCase();
-      if (tariffLiveCache[cacheKey]) {
-        return tariffLiveCache[cacheKey];
-      }
-
-      const fetchRelay = async (relayUrl) => {
+      const fetchRawRelay = async (relayUrl) => {
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 2400);
+        const timer = setTimeout(() => controller.abort(), 3500);
         try {
           const res = await fetch(relayUrl, { signal: controller.signal });
           if (!res.ok) return null;
@@ -2196,124 +2910,197 @@
         }
       };
 
-      const html = await raceFirstValid([
-        fetchRelay(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`),
-        fetchRelay(`https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`),
-        fetchRelay(`https://corsproxy.io/?${encodeURIComponent(targetUrl)}`)
-      ]);
+      const fetchAllOriginsJson = async (target) => {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 3500);
+        try {
+          const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(target)}`, {
+            signal: controller.signal
+          });
+          if (!res.ok) return null;
+          const payload = await res.json();
+          const contents = payload && payload.contents;
+          return isValidTariffHtml(contents) ? contents : null;
+        } catch (e) {
+          return null;
+        } finally {
+          clearTimeout(timer);
+        }
+      };
 
-      if (html) {
-        tariffLiveCache[cacheKey] = html;
-        saveCacheSafe(TARIFF_CACHE_KEY, tariffLiveCache, 350);
-      }
-      return html;
+      return await raceFirstValid([
+        fetchAllOriginsJson(targetUrl),
+        fetchRawRelay(`https://corsproxy.io/?${encodeURIComponent(targetUrl)}`),
+        fetchRawRelay(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`)
+      ]);
     }
 
-    function parseTariffNumberHtml(html, queryHint = '') {
-      if (!html) return [];
+    function cleanVerbatimText(raw) {
+      return String(raw || '')
+        .replace(/\u00a0/g, ' ')
+        .replace(/\s+/g, ' ')
+        .replace(/^[\s\-–—•]+/, '')
+        .replace(/\s*[-–—|]\s*Tariffnumber\.com.*$/i, '')
+        .trim();
+    }
+
+    function extractVerbatimFromPage(html, targetDigits = '') {
+      if (!html) return { description: '', hierarchy: [], taric10: '', candidates: [] };
       const parser = new DOMParser();
       const doc = parser.parseFromString(html, 'text/html');
-      const results = [];
-      const seenDigits = new Set();
+      const normTarget = normalizeDigits(targetDigits);
+      const cn8Target = normTarget.length >= 6 ? normTarget.padEnd(8, '0').slice(0, 8) : normTarget;
 
-      const pageText = (doc.body && doc.body.textContent) ? doc.body.textContent.replace(/\s+/g, ' ') : '';
-      const qDigits = normalizeDigits(queryHint);
+      let exactRowDesc = '';
+      const hierarchy = [];
+      const candidates = [];
+      const seenCandidates = new Set();
 
-      const h1El = doc.querySelector('h1');
-      const titleText = (h1El ? h1El.textContent : doc.title || '').replace(/\s+/g, ' ').trim();
-      const h1Match = titleText.match(/(?:HS\s*Code|Commodity\s*Code|Kod\s*CN|Kod\s*HS|Zolltarifnummer|KN-Code|TARIC)\s*(\d{4,10})\s*[–\-—:]\s*(.+)/i);
+      const rows = doc.querySelectorAll('table tr');
+      rows.forEach((tr) => {
+        const cells = Array.from(tr.querySelectorAll('td, th'));
+        if (cells.length < 2) return;
 
-      let fullCnDescription = '';
-      const descMatch = pageText.match(/Product description\s+(.+?)(?:\s+Change language|\s+Examples|\s+Code tree structure)/i);
-      if (descMatch && descMatch[1]) {
-        fullCnDescription = descMatch[1].trim();
-      }
+        const codeCellText = cells[0].textContent.replace(/\s+/g, ' ').trim();
+        const codeDigits = normalizeDigits(codeCellText);
+        if (codeDigits.length < 2 || codeDigits.length > 10) return;
 
-      const foundTaricCodes = [];
-      const taricRegex = /(?:EU\s*TARIC|TARIC)\s*(\d{4}\s*\d{2}\s*\d{2}\s*\d{2}|\d{10})/gi;
-      let tMatch;
-      while ((tMatch = taricRegex.exec(pageText)) !== null) {
-        const tDigits = normalizeDigits(tMatch[1]);
-        if (tDigits.length === 10 && !foundTaricCodes.includes(tDigits)) {
-          foundTaricCodes.push(tDigits);
+        let descCell = cells[1];
+        if (cells.length > 2 && descCell.textContent.trim().length < 3) {
+          descCell = cells[2];
         }
-      }
-      const primaryTaric10 = foundTaricCodes[0] || '';
+        const verbatimLine = cleanVerbatimText(descCell.textContent);
+        if (!verbatimLine || verbatimLine.length < 2) return;
 
-      if (h1Match) {
-        const digits = normalizeDigits(h1Match[1]);
-        const shortTitle = h1Match[2].replace(/\.\.\.$/, '').trim();
-        const bestEnDesc = (fullCnDescription && fullCnDescription.length > shortTitle.length)
-          ? fullCnDescription
-          : shortTitle;
-
-        if (digits && bestEnDesc) {
-          const effectiveDigits = (qDigits.length === 10 && qDigits.startsWith(digits.slice(0, 8)))
-            ? qDigits
-            : digits;
-
-          results.push({
-            digits: effectiveDigits,
-            code: formatHsDigits(effectiveDigits),
-            taric: primaryTaric10 ? formatHsDigits(primaryTaric10) : (effectiveDigits.length >= 8 ? formatHsDigits(effectiveDigits.padEnd(10, '0')) : ''),
-            uk: null,
-            en: bestEnDesc,
-            pl: null,
-            de: null,
-            sourceType: 'tariffnumber',
-            score: 320
-          });
-          seenDigits.add(effectiveDigits);
-        }
-      }
-
-      const links = doc.querySelectorAll('a[href*="/2026/"], a[href*="/2025/"]');
-      links.forEach(a => {
-        const href = a.getAttribute('href') || '';
-        const codeMatch = href.match(/\/202[56]\/(\d{4,10})(?:$|[/?#])/);
-        if (!codeMatch) return;
-
-        const digits = normalizeDigits(codeMatch[1]);
-        if (!digits || digits.length < 4 || seenDigits.has(digits)) return;
-
-        let rawLabel = (a.textContent || '').replace(/\s+/g, ' ').trim();
-        if (/^[\d\s]+$/.test(rawLabel) && a.parentElement) {
-          const rowContainer = a.closest('tr, li, div');
-          if (rowContainer) {
-            rawLabel = rowContainer.textContent.replace(/\s+/g, ' ').trim();
+        if (normTarget && normTarget.startsWith(codeDigits) && codeDigits.length <= normTarget.length) {
+          if (!hierarchy.some(h => h.digits === codeDigits)) {
+            hierarchy.push({
+              digits: codeDigits,
+              code: formatHsDigits(codeDigits),
+              text: verbatimLine
+            });
           }
         }
 
-        const cleanedDesc = rawLabel
-          .replace(new RegExp(`^${digits}\\s*[–\\-—:]?\\s*`), '')
-          .replace(/^\d{4}(?:\s*\d{2}){0,3}\s*[–\-—:]?\s*/, '')
-          .trim();
+        if (normTarget && (codeDigits === normTarget || codeDigits === cn8Target)) {
+          exactRowDesc = verbatimLine;
+        }
 
-        if (cleanedDesc && cleanedDesc.length >= 3 && !/^(HS Chapter|Measures|Import|Export|Tariff register)/i.test(cleanedDesc)) {
-          seenDigits.add(digits);
-          let score = 220;
-          if (qDigits && digits === qDigits) score = 310;
-          else if (qDigits && digits.startsWith(qDigits)) score = 270 - Math.abs(digits.length - qDigits.length);
-          else if (qDigits && qDigits.startsWith(digits)) score = 250;
-          else if (digits.length === 8) score = 245;
-          else if (digits.length === 10) score = 242;
-
-          results.push({
-            digits,
-            code: formatHsDigits(digits),
-            taric: digits.length >= 8 ? formatHsDigits(digits.padEnd(10, '0')) : '',
-            uk: null,
-            en: cleanedDesc,
-            pl: null,
-            de: null,
-            sourceType: 'tariffnumber',
-            score
+        if (codeDigits.length >= 4 && !seenCandidates.has(codeDigits)) {
+          seenCandidates.add(codeDigits);
+          candidates.push({
+            digits: codeDigits,
+            code: formatHsDigits(codeDigits),
+            text: verbatimLine
           });
         }
       });
 
-      results.sort((a, b) => b.score - a.score);
-      return results.slice(0, 12);
+      let fallbackDesc = '';
+      const customEl = doc.querySelector('.cn-description, .taric-description');
+      if (customEl) {
+        fallbackDesc = cleanVerbatimText(customEl.textContent);
+      }
+
+      if (!fallbackDesc) {
+        const pageText = (doc.body && doc.body.textContent) ? doc.body.textContent.replace(/\s+/g, ' ') : '';
+        const prodBlockMatch = pageText.match(/(?:Product description|Warenbezeichnung|Opis towaru)\s+(.+?)(?:\s+Change language|\s+Sprache ändern|\s+Zmień język|\s+Examples|\s+Code tree structure|\s+Struktura)/i);
+        if (prodBlockMatch && prodBlockMatch[1]) {
+          fallbackDesc = cleanVerbatimText(prodBlockMatch[1]);
+        }
+      }
+
+      if (!fallbackDesc) {
+        const h1El = doc.querySelector('h1');
+        const h1Text = (h1El ? h1El.textContent : '').replace(/\s+/g, ' ').trim();
+        const h1Split = h1Text.match(/(?:HS\s*Code|Commodity\s*Code|Kod\s*CN|Kod\s*HS|Zolltarifnummer|KN-Code|TARIC)?\s*\d{4,10}\s*[–\-—:]\s*(.+)/i);
+        if (h1Split && h1Split[1] && !/\.\.\.$/.test(h1Split[1].trim())) {
+          fallbackDesc = cleanVerbatimText(h1Split[1]);
+        }
+      }
+
+      const bodyStr = (doc.body && doc.body.textContent) ? doc.body.textContent.replace(/\s+/g, ' ') : '';
+      const taricMatch = bodyStr.match(/(?:EU\s*TARIC|TARIC)\s*(\d{4}\s*\d{2}\s*\d{2}\s*\d{2}|\d{10})/i);
+      const taric10 = taricMatch ? normalizeDigits(taricMatch[1]) : '';
+
+      doc.querySelectorAll('a[href*="/2026/"], a[href*="/2025/"]').forEach((a) => {
+        const href = a.getAttribute('href') || '';
+        const m = href.match(/\/202[56]\/(\d{4,10})(?:$|[/?#])/);
+        if (!m) return;
+        const d = normalizeDigits(m[1]);
+        if (!d || d.length < 4 || seenCandidates.has(d)) return;
+
+        let rawLabel = (a.textContent || '').replace(/\s+/g, ' ').trim();
+        if (/^[\d\s]+$/.test(rawLabel) && a.parentElement) {
+          const rowContainer = a.closest('tr, li, div');
+          if (rowContainer) rawLabel = rowContainer.textContent.replace(/\s+/g, ' ').trim();
+        }
+        const cleaned = cleanVerbatimText(
+          rawLabel
+            .replace(new RegExp(`^${d}\\s*[–\\-—:]?\\s*`), '')
+            .replace(/^\d{4}(?:\s*\d{2}){0,3}\s*[–\-—:]?\s*/, '')
+        );
+        if (cleaned && cleaned.length >= 3 && !/^(HS Chapter|Measures|Import|Export|Tariff register)/i.test(cleaned)) {
+          seenCandidates.add(d);
+          candidates.push({ digits: d, code: formatHsDigits(d), text: cleaned });
+        }
+      });
+
+      const bestDescription = exactRowDesc || fallbackDesc;
+      hierarchy.sort((a, b) => a.digits.length - b.digits.length);
+
+      return {
+        description: bestDescription,
+        hierarchy,
+        taric10,
+        candidates
+      };
+    }
+
+    async function fetchVerbatimTariffBundle(targetDigits, originalQueryDigits) {
+      const cacheKey = `${TARIFFNUMBER_YEAR}_${originalQueryDigits}`;
+      if (tariffVerbatimCache[cacheKey] && tariffVerbatimCache[cacheKey].en) {
+        return tariffVerbatimCache[cacheKey];
+      }
+
+      const enUrl = `https://www.tariffnumber.com/${TARIFFNUMBER_YEAR}/${targetDigits}`;
+      const deUrl = `https://www.tariffnumber.com/de/${TARIFFNUMBER_YEAR}/${targetDigits}`;
+      const plUrl = `https://www.tariffnumber.com/pl/${TARIFFNUMBER_YEAR}/${targetDigits}`;
+
+      const [enHtml, deHtml, plHtml] = await Promise.all([
+        fetchTariffNumberPageHtml(enUrl),
+        fetchTariffNumberPageHtml(deUrl),
+        fetchTariffNumberPageHtml(plUrl)
+      ]);
+
+      const enParsed = extractVerbatimFromPage(enHtml, originalQueryDigits);
+      if (!enParsed.description) return null;
+
+      const deParsed = extractVerbatimFromPage(deHtml, originalQueryDigits);
+      const plParsed = extractVerbatimFromPage(plHtml, originalQueryDigits);
+
+      const bundle = {
+        digits: originalQueryDigits,
+        code: formatHsDigits(originalQueryDigits),
+        taric: enParsed.taric10
+          ? formatHsDigits(enParsed.taric10)
+          : formatHsDigits(originalQueryDigits.padEnd(10, '0')),
+        en: enParsed.description,
+        de: deParsed.description || '',
+        pl: plParsed.description || '',
+        uk: '',
+        hierarchyEn: enParsed.hierarchy,
+        hierarchyDe: deParsed.hierarchy,
+        hierarchyPl: plParsed.hierarchy,
+        candidates: enParsed.candidates,
+        sourceType: 'tariffnumber',
+        matchQuality: 'exact',
+        score: 350
+      };
+
+      tariffVerbatimCache[cacheKey] = bundle;
+      saveCacheSafe(TARIFF_VERBATIM_CACHE_KEY, tariffVerbatimCache, 500);
+      return bundle;
     }
 
     async function queryTariffNumberLive(query, isCodeQuery = false) {
@@ -2323,14 +3110,24 @@
       if (!isCodeQuery) {
         const urlText = `https://www.tariffnumber.com/${TARIFFNUMBER_YEAR}/${encodeURIComponent(cleanQuery)}`;
         const htmlText = await fetchTariffNumberPageHtml(urlText);
-        return parseTariffNumberHtml(htmlText, cleanQuery);
+        const parsedText = extractVerbatimFromPage(htmlText, '');
+        return parsedText.candidates.slice(0, 10).map((c, idx) => ({
+          digits: c.digits,
+          code: c.code,
+          taric: formatHsDigits(c.digits.padEnd(10, '0')),
+          uk: null,
+          en: c.text,
+          pl: null,
+          de: null,
+          sourceType: 'tariffnumber',
+          matchQuality: 'semantic',
+          score: 260 - idx * 4
+        }));
       }
 
       const digitsOnly = normalizeDigits(cleanQuery);
       if (digitsOnly.length < 4) return [];
 
-      // Tariffnumber.com uses 4-digit (/2026/7904) and 8-digit (/2026/79040000) paths (not 6-digit).
-      // Normalize 6- or 10-digit queries to 8-digit CN first, with 4-digit HS heading fallback.
       const candidatePaths = [];
       if (digitsOnly.length === 4) {
         candidatePaths.push(digitsOnly);
@@ -2344,70 +3141,37 @@
 
       const uniquePaths = [...new Set(candidatePaths)];
       for (const pathDigits of uniquePaths) {
-        const urlCode = `https://www.tariffnumber.com/${TARIFFNUMBER_YEAR}/${pathDigits}`;
-        const htmlCode = await fetchTariffNumberPageHtml(urlCode);
-        const parsed = parseTariffNumberHtml(htmlCode, digitsOnly);
-        if (parsed.length > 0) {
-          return parsed;
+        const bundle = await fetchVerbatimTariffBundle(pathDigits, digitsOnly);
+        if (bundle && bundle.en) {
+          const results = [bundle];
+          const seen = new Set([bundle.digits]);
+          for (const cand of (bundle.candidates || [])) {
+            if (!seen.has(cand.digits)) {
+              seen.add(cand.digits);
+              results.push({
+                digits: cand.digits,
+                code: cand.code,
+                taric: formatHsDigits(cand.digits.padEnd(10, '0')),
+                uk: null,
+                en: cand.text,
+                pl: null,
+                de: null,
+                sourceType: 'tariffnumber',
+                matchQuality: 'name',
+                score: 240
+              });
+            }
+          }
+          return results.slice(0, 12);
         }
       }
 
       return [];
     }
 
-    async function autoTranslate(text, sourceLang = 'auto', targetLang = 'uk') {
-      const clean = String(text || '').trim();
-      if (!clean) return '';
-      if (sourceLang === targetLang) return clean;
-
-      const cacheKey = `${sourceLang}->${targetLang}:${clean.toLowerCase()}`;
-      if (translationCache[cacheKey]) {
-        return translationCache[cacheKey];
-      }
-
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 2500);
-      try {
-        const apiUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sourceLang)}&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(clean)}`;
-        const res = await fetch(apiUrl, { signal: controller.signal });
-        clearTimeout(timer);
-
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data) && Array.isArray(data[0])) {
-            const translated = data[0].map(part => (part && part[0]) ? part[0] : '').join('').trim();
-            if (translated) {
-              translationCache[cacheKey] = translated;
-              saveCacheSafe(TRANS_CACHE_KEY, translationCache, 800);
-              return translated;
-            }
-          }
-        }
-      } catch (e) {
-        clearTimeout(timer);
-      }
-
-      return clean;
-    }
-
-    async function getQuadlingualDescriptions(enText, existingUk = null, existingPl = null, existingDe = null) {
-      const [uk, pl, de] = await Promise.all([
-        existingUk ? Promise.resolve(existingUk) : autoTranslate(enText, 'en', 'uk'),
-        existingPl ? Promise.resolve(existingPl) : autoTranslate(enText, 'en', 'pl'),
-        existingDe ? Promise.resolve(existingDe) : autoTranslate(enText, 'en', 'de')
-      ]);
-
-      return {
-        uk: uk || enText,
-        en: enText,
-        pl: pl || enText,
-        de: de || enText
-      };
-    }
-
     /**
      * ============================================================================
-     * 8. INSTANT LOCAL + WCO SEARCH ENGINE (0 ms)
+     * 9. INSTANT LOCAL + WCO SEARCH ENGINE (ZERO FALSE POSITIVES)
      * ============================================================================
      */
     function buildChapterFallback(digits) {
@@ -2420,12 +3184,13 @@
       return {
         digits,
         code: formatted,
-        taric: digits.length >= 8 ? formatHsDigits(digits.padEnd(10, '0')) : formatHsDigits(digits.padEnd(10, '0')),
+        taric: formatHsDigits(digits.padEnd(10, '0')),
         uk: `${chapterInfo.uk} (${formatted})`,
         en: `${chapterInfo.en} (${formatted})`,
         pl: `${chapterInfo.pl} (${formatted})`,
         de: `${chapterInfo.de} (${formatted})`,
         sourceType: 'chapter',
+        matchQuality: 'name',
         score: 50
       };
     }
@@ -2437,41 +3202,81 @@
       const combined = [];
       const seenDigits = new Set();
 
-      // 1. Built-in verified catalog
+      // 0. Cached verbatim Tariffnumber.com (2026) entries
+      const cachedBundle = tariffVerbatimCache[`${TARIFFNUMBER_YEAR}_${digits}`];
+      if (cachedBundle && cachedBundle.en) {
+        combined.push({ ...cachedBundle, matchQuality: 'exact', score: 360 });
+        seenDigits.add(digits);
+      }
+
+      // 1. Exact 2-digit HS Chapter
+      if (digits.length === 2 && CHAPTERS[digits] && !seenDigits.has(digits)) {
+        const ch = CHAPTERS[digits];
+        combined.push({
+          digits,
+          code: formatHsDigits(digits),
+          taric: formatHsDigits(digits.padEnd(10, '0')),
+          uk: ch.uk,
+          en: ch.en,
+          pl: ch.pl,
+          de: ch.de,
+          sourceType: 'chapter',
+          matchQuality: 'exact',
+          score: 240
+        });
+        seenDigits.add(digits);
+      }
+
+      // 2. Built-in verbatim catalog
       for (const item of BUILTIN_CATALOG) {
         let score = 0;
-        if (item.digits === digits || item.taric === digits) score = 220;
-        else if (item.digits.startsWith(digits) || item.taric.startsWith(digits)) score = 170 - Math.abs(item.digits.length - digits.length);
-        else if (digits.startsWith(item.digits) && item.digits.length >= 4) score = 150;
+        let isExactCode = false;
+        if (item.digits === digits || item.taric === digits) {
+          score = 280;
+          isExactCode = true;
+        } else if (item.digits.startsWith(digits) || item.taric.startsWith(digits)) {
+          score = 195 - Math.abs(item.digits.length - digits.length);
+        } else if (digits.startsWith(item.digits) && item.digits.length >= 4) {
+          score = 170;
+        }
 
         if (score > 0) {
           const effectiveDigits = (digits.length === 10 && digits.startsWith(item.digits.slice(0, 8)))
             ? digits
-            : (digits.length <= 6 && item.digits.startsWith(digits) ? item.digits : item.digits);
+            : item.digits;
 
-          combined.push({
-            digits: effectiveDigits,
-            code: formatHsDigits(effectiveDigits),
-            taric: item.taric ? formatHsDigits(item.taric) : formatHsDigits(effectiveDigits.padEnd(10, '0')),
-            uk: item.uk,
-            en: item.en,
-            pl: item.pl,
-            de: item.de,
-            sourceType: 'local',
-            score
-          });
-          seenDigits.add(effectiveDigits);
+          if (!seenDigits.has(effectiveDigits)) {
+            combined.push({
+              digits: effectiveDigits,
+              code: formatHsDigits(effectiveDigits),
+              taric: item.taric ? formatHsDigits(item.taric) : formatHsDigits(effectiveDigits.padEnd(10, '0')),
+              uk: item.uk,
+              en: item.en,
+              pl: item.pl,
+              de: item.de,
+              sourceType: 'local',
+              matchQuality: isExactCode ? 'exact' : 'name',
+              score
+            });
+            seenDigits.add(effectiveDigits);
+          }
         }
       }
 
-      // 2. Loaded WCO HS dataset (5,300+ codes)
+      // 3. Loaded WCO HS dataset (5,300+ codes)
       if (isWcoLoaded) {
         for (const wco of wcoDataset) {
           if (seenDigits.has(wco.digits)) continue;
           let score = 0;
-          if (wco.digits === digits) score = 200;
-          else if (wco.digits.startsWith(digits)) score = 155 - (wco.digits.length - digits.length);
-          else if (digits.startsWith(wco.digits) && wco.digits.length >= 4) score = 135;
+          let isExactCode = false;
+          if (wco.digits === digits) {
+            score = 210;
+            isExactCode = true;
+          } else if (wco.digits.startsWith(digits)) {
+            score = 160 - (wco.digits.length - digits.length);
+          } else if (digits.startsWith(wco.digits) && wco.digits.length >= 4) {
+            score = 140;
+          }
 
           if (score > 0) {
             combined.push({
@@ -2483,6 +3288,7 @@
               pl: null,
               de: null,
               sourceType: 'wco',
+              matchQuality: isExactCode ? 'exact' : 'name',
               score
             });
             seenDigits.add(wco.digits);
@@ -2492,7 +3298,6 @@
 
       combined.sort((a, b) => b.score - a.score);
 
-      // 3. Always guarantee a 0ms result via 97 HS chapters if no specific subheading matched yet
       if (combined.length === 0 && digits.length >= 2) {
         const fallback = buildChapterFallback(digits);
         if (fallback) combined.push(fallback);
@@ -2502,30 +3307,18 @@
     }
 
     function searchInstantByText(query) {
-      const normQ = normalizeText(query);
-      if (!normQ) return [];
-      const tokens = normQ.split(' ').filter(t => t.length >= 2);
-      if (tokens.length === 0 && normQ.length < 2) return [];
+      const qTokens = tokenize(query);
+      if (qTokens.length === 0) return [];
+      const firstToken = qTokens[0];
+      if (qTokens.length === 1 && firstToken.length < 2) return [];
 
       const results = [];
       const seenDigits = new Set();
 
-      // 1. Built-in verified catalog with UA/RU/EN/PL/DE synonyms
+      // 1. Built-in 105+ verbatim catalog scored with Unicode word-boundary & script-aware matcher
       for (const item of BUILTIN_CATALOG) {
-        const blob = normalizeText(`${item.uk} ${item.en} ${item.pl} ${item.de} ${item.kw}`);
-        let score = 0;
-
-        if (blob.includes(normQ)) score += 140;
-        let matchedTokens = 0;
-        for (const t of tokens) {
-          if (blob.includes(t)) {
-            matchedTokens++;
-            score += 25;
-          }
-        }
-        if (tokens.length > 0 && matchedTokens === tokens.length) score += 60;
-
-        if (score > 0) {
+        const evalRes = scoreCatalogItemByQuery(query, item);
+        if (evalRes.score > 0) {
           results.push({
             digits: item.digits,
             code: formatHsDigits(item.digits),
@@ -2535,54 +3328,46 @@
             pl: item.pl,
             de: item.de,
             sourceType: 'local',
-            score
+            matchQuality: evalRes.matchQuality,
+            matchedSynonym: evalRes.matchedSynonym,
+            score: evalRes.score
           });
           seenDigits.add(item.digits);
         }
       }
 
-      // 2. Loaded WCO HS dataset (5,300+ codes)
-      if (isWcoLoaded) {
-        for (const wco of wcoDataset) {
-          if (seenDigits.has(wco.digits)) continue;
-          const blob = normalizeText(wco.description);
-          let score = 0;
-
-          if (blob.includes(normQ)) score += 110;
-          let matchedTokens = 0;
-          for (const t of tokens) {
-            if (blob.includes(t)) {
-              matchedTokens++;
-              score += 20;
+      // 2. Loaded WCO HS dataset (5,300+ English descriptions) — ONLY searched when query has Latin tokens
+      const qScript = detectScript(query);
+      if (isWcoLoaded && (qScript === 'latin' || qScript === 'mixed')) {
+        const latTokens = tokenizeKeywords(query).filter(t => detectScript(t) === 'latin');
+        if (latTokens.length > 0) {
+          for (const wco of wcoDataset) {
+            if (seenDigits.has(wco.digits)) continue;
+            const wcoScore = scoreEnglishTextAgainstWco(latTokens, wco.description);
+            if (wcoScore > 0) {
+              results.push({
+                digits: wco.digits,
+                code: wco.formattedCode,
+                taric: formatHsDigits(wco.digits.padEnd(10, '0')),
+                uk: null,
+                en: wco.description,
+                pl: null,
+                de: null,
+                sourceType: 'wco',
+                matchQuality: wcoScore >= 180 ? 'exact' : 'name',
+                score: wcoScore
+              });
+              seenDigits.add(wco.digits);
             }
-          }
-          if (tokens.length > 0 && matchedTokens === tokens.length) {
-            score += 45;
-            if (wco.digits.length === 6) score += 10;
-          }
-
-          if (score > 0) {
-            results.push({
-              digits: wco.digits,
-              code: wco.formattedCode,
-              taric: formatHsDigits(wco.digits.padEnd(10, '0')),
-              uk: null,
-              en: wco.description,
-              pl: null,
-              de: null,
-              sourceType: 'wco',
-              score
-            });
-            seenDigits.add(wco.digits);
           }
         }
       }
 
-      // 3. Chapter names search fallback
-      if (results.length < 3 && normQ.length >= 3) {
+      // 3. Chapter names search fallback (same-script word boundary only)
+      if (results.length < 2 && firstToken.length >= 4) {
         for (const [ch, names] of Object.entries(CHAPTERS)) {
-          const chBlob = normalizeText(`${names.uk} ${names.en} ${names.pl} ${names.de}`);
-          if (chBlob.includes(normQ)) {
+          const chEval = scoreCatalogItemByQuery(query, names);
+          if (chEval.score >= 120) {
             const d4 = `${ch}00`;
             if (!seenDigits.has(d4)) {
               results.push({
@@ -2594,7 +3379,8 @@
                 pl: names.pl,
                 de: names.de,
                 sourceType: 'chapter',
-                score: 30
+                matchQuality: 'name',
+                score: chEval.score - 40
               });
               seenDigits.add(d4);
             }
@@ -2606,9 +3392,37 @@
       return results.slice(0, 12);
     }
 
+    function searchWcoByTranslatedEnglish(enPhrase) {
+      if (!isWcoLoaded || !enPhrase) return [];
+      const enTokens = tokenizeKeywords(enPhrase).filter(t => detectScript(t) === 'latin');
+      if (enTokens.length === 0) return [];
+
+      const hits = [];
+      for (const wco of wcoDataset) {
+        const wcoScore = scoreEnglishTextAgainstWco(enTokens, wco.description);
+        if (wcoScore > 0) {
+          hits.push({
+            digits: wco.digits,
+            code: wco.formattedCode,
+            taric: formatHsDigits(wco.digits.padEnd(10, '0')),
+            uk: null,
+            en: wco.description,
+            pl: null,
+            de: null,
+            sourceType: 'wco',
+            matchQuality: 'semantic',
+            score: wcoScore + (wco.digits.length === 6 ? 15 : 0)
+          });
+        }
+      }
+
+      hits.sort((a, b) => b.score - a.score);
+      return hits.slice(0, 8);
+    }
+
     /**
      * ============================================================================
-     * 9. UI RENDERING: RESULT CARD, LEVEL CHIPS, HIERARCHY & DROPDOWNS
+     * 10. UI RENDERING: RESULT CARD, LEVEL CHIPS, HIERARCHY & DROPDOWNS
      * ============================================================================
      */
     function renderLevelChips(digits) {
@@ -2645,17 +3459,27 @@
           isProgrammaticUpdate = false;
           toggleFieldClearButtons();
 
-          if (currentMatch) {
-            currentMatch.digits = chosenDigits;
-            currentMatch.code = formatted;
-          }
-          if (tariffNumberExternalLink) {
-            tariffNumberExternalLink.href = `https://www.tariffnumber.com/${TARIFFNUMBER_YEAR}/${chosenDigits}`;
+          clearTimeout(debounceTimer);
+          const clickToken = ++activeRequestToken;
+
+          const localMatches = findInstantMatchesByCode(chosenDigits);
+          if (localMatches.length > 0) {
+            displayResolvedMatch(localMatches[0], 'code-to-desc', clickToken);
           }
 
-          levelsBar.querySelectorAll('.level-chip').forEach(c => c.classList.remove('active-level'));
-          chip.classList.add('active-level');
-          copyText(formatted);
+          if (chosenDigits.length >= 4) {
+            showEnrichmentSpinner();
+            queryTariffNumberLive(chosenDigits, true)
+              .then(async (tariffMatches) => {
+                if (clickToken !== activeRequestToken) return;
+                if (tariffMatches.length > 0) {
+                  await displayResolvedMatch(tariffMatches[0], 'code-to-desc', clickToken);
+                }
+              })
+              .finally(() => {
+                hideEnrichmentSpinner(clickToken === activeRequestToken);
+              });
+          }
         });
       });
     }
@@ -2664,83 +3488,120 @@
       const hierarchyBox = document.getElementById('hierarchyBox');
       if (!hierarchyChain || !hierarchyBox) return;
 
-      const s = UI_STRINGS[currentLang];
       const d = normalizeDigits(digits);
       if (d.length < 2) {
         hierarchyBox.style.display = 'none';
         return;
       }
 
+      const s = UI_STRINGS[currentLang];
       const steps = [];
+
       const ch2 = d.slice(0, 2);
       if (CHAPTERS[ch2]) {
         steps.push({
           badge: `${s.hierarchyChapter} ${ch2}`,
-          text: CHAPTERS[ch2][currentLang]
+          text: CHAPTERS[ch2][currentLang] || CHAPTERS[ch2].en
         });
       }
 
-      const nodes = [];
-      const hd4 = d.length >= 4 ? d.slice(0, 4) : null;
-      const sub6 = d.length >= 6 ? d.slice(0, 6) : null;
-      const wco4 = hd4 ? wcoMapByDigits.get(hd4) : null;
-      const wco6 = sub6 ? wcoMapByDigits.get(sub6) : null;
+      const liveChain = currentMatch
+        ? (currentLang === 'de' && currentMatch.hierarchyDe?.length ? currentMatch.hierarchyDe
+          : currentLang === 'pl' && currentMatch.hierarchyPl?.length ? currentMatch.hierarchyPl
+          : currentMatch.hierarchyEn || [])
+        : [];
 
-      if (wco4) nodes.push({ node: wco4, label: s.hierarchyHeading });
-      if (wco6) nodes.push({ node: wco6, label: s.hierarchySubheading });
+      const resolveStepText = async (subDigits) => {
+        if (currentMatch && currentMatch.digits === subDigits && currentMatch[currentLang]) {
+          return currentMatch[currentLang];
+        }
+        const liveNode = liveChain.find(n => n.digits === subDigits);
+        if (liveNode && liveNode.text) {
+          if (currentLang === 'en' || (currentLang === 'de' && currentMatch.hierarchyDe?.length) || (currentLang === 'pl' && currentMatch.hierarchyPl?.length)) {
+            return liveNode.text;
+          }
+          return await autoTranslate(liveNode.text, 'en', currentLang);
+        }
+        const builtin = BUILTIN_CATALOG.find(item => item.digits === subDigits || item.taric === subDigits);
+        if (builtin && builtin[currentLang]) {
+          return builtin[currentLang];
+        }
+        const wcoEntry = wcoMapByDigits.get(subDigits);
+        if (wcoEntry && wcoEntry.description) {
+          if (currentLang === 'en') return wcoEntry.description;
+          const cacheKey = `en->${currentLang}:${wcoEntry.description.toLowerCase()}`;
+          if (translationCache[cacheKey]) return translationCache[cacheKey];
+          return await autoTranslate(wcoEntry.description, 'en', currentLang);
+        }
+        return null;
+      };
 
-      if (nodes.length > 0) {
-        const translated = await Promise.all(
-          nodes.map(async ({ node, label }) => {
-            const desc = currentLang === 'en'
-              ? node.description
-              : await autoTranslate(node.description, 'en', currentLang);
-            return {
-              badge: `${label}: ${node.formattedCode}`,
-              text: desc
-            };
-          })
-        );
+      if (d.length >= 4) {
+        const hd4 = d.slice(0, 4);
+        const text4 = await resolveStepText(hd4);
         if (token !== activeRequestToken) return;
-        steps.push(...translated);
-      } else if (hd4) {
-        steps.push({
-          badge: `${s.hierarchyHeading}: ${formatHsDigits(hd4)}`,
-          text: currentMatch ? currentMatch[currentLang] : formatHsDigits(hd4)
-        });
+        if (text4) {
+          steps.push({ badge: `${s.hierarchyHeading}: ${formatHsDigits(hd4)}`, text: text4 });
+        }
       }
 
-      if (d.length >= 8 && currentMatch) {
-        steps.push({
-          badge: `${s.hierarchyCn}: ${formatHsDigits(d.slice(0, 8))}`,
-          text: currentMatch[currentLang]
-        });
-      }
-      if (d.length >= 10 && currentMatch) {
-        steps.push({
-          badge: `${s.hierarchyTaric}: ${formatHsDigits(d.slice(0, 10))}`,
-          text: currentMatch[currentLang]
-        });
+      if (d.length >= 6) {
+        const sub6 = d.slice(0, 6);
+        const text6 = await resolveStepText(sub6);
+        if (token !== activeRequestToken) return;
+        if (text6) {
+          steps.push({ badge: `${s.hierarchySubheading}: ${formatHsDigits(sub6)}`, text: text6 });
+        }
       }
 
-      hierarchyBox.style.display = 'block';
-      hierarchyChain.innerHTML = steps.map((st, idx) => `
+      if (d.length >= 8) {
+        const cn8 = d.slice(0, 8);
+        const text8 = await resolveStepText(cn8);
+        if (token !== activeRequestToken) return;
+        if (text8) {
+          steps.push({ badge: `${s.hierarchyCn}: ${formatHsDigits(cn8)}`, text: text8 });
+        }
+      }
+
+      if (d.length >= 10) {
+        const taric10 = d.slice(0, 10);
+        const text10 = await resolveStepText(taric10) || (currentMatch ? currentMatch[currentLang] : null);
+        if (token !== activeRequestToken) return;
+        if (text10) {
+          steps.push({ badge: `${s.hierarchyTaric}: ${formatHsDigits(taric10)}`, text: text10 });
+        }
+      }
+
+      if (steps.length === 0) {
+        hierarchyBox.style.display = 'none';
+        return;
+      }
+
+      hierarchyBox.style.display = '';
+      hierarchyChain.innerHTML = steps.map((step, idx) => `
         <div class="hierarchy-chip">
-          <span class="hierarchy-chip-badge">${st.badge}</span>
-          <span class="hierarchy-chip-text">${st.text}</span>
+          <span class="hierarchy-chip-badge">${step.badge}</span>
+          <span class="hierarchy-chip-text">${step.text}</span>
         </div>
         ${idx < steps.length - 1 ? '<span class="hierarchy-arrow">→</span>' : ''}
       `).join('');
     }
 
-    function applyMatchToUi(direction) {
+    function applyMatchToUi(direction, isTranslatedReady = true) {
       if (!currentMatch) return;
       const s = UI_STRINGS[currentLang];
+      const activeLangReady = currentLang === 'en' || isTranslatedReady;
 
       isProgrammaticUpdate = true;
       if (direction === 'code-to-desc' || direction === 'both') {
         if (direction === 'both') hsCodeInput.value = currentMatch.code;
-        descInput.value = currentMatch[currentLang];
+        if (activeLangReady) {
+          descInput.value = currentMatch[currentLang];
+          descInput.placeholder = s.row2Placeholder;
+        } else {
+          descInput.value = '';
+          descInput.placeholder = s.translatingShort;
+        }
       } else if (direction === 'desc-to-code') {
         hsCodeInput.value = currentMatch.code;
       }
@@ -2752,65 +3613,135 @@
         codeStatusHint.className = 'field-hint found';
       }
 
-      const srcLabel = currentMatch.sourceType === 'tariffnumber'
-        ? s.sourceTariffLive
-        : (currentMatch.sourceType === 'wco' ? s.sourceWco : s.sourceLocal);
+      const isVerbatimTariff = currentMatch.sourceType === 'tariffnumber' || currentMatch.sourceType === 'local';
+      const srcLabel = isVerbatimTariff ? s.sourceTariffLive : s.sourceWco;
 
       if (sourceTagBadge) {
         sourceTagBadge.textContent = srcLabel;
         sourceTagBadge.classList.add('visible');
       }
 
+      if (verifiedExactBadge) {
+        verifiedExactBadge.textContent = isVerbatimTariff ? s.exactVerifiedBadge : s.wcoVerifiedBadge;
+      }
+
       renderLevelChips(currentMatch.digits);
 
       if (tariffNumberExternalLink) {
-        tariffNumberExternalLink.href = `https://www.tariffnumber.com/${TARIFFNUMBER_YEAR}/${currentMatch.digits}`;
+        const linkDigits = currentMatch.digits.length === 6
+          ? `${currentMatch.digits}00`
+          : currentMatch.digits;
+        tariffNumberExternalLink.href = `https://www.tariffnumber.com/${TARIFFNUMBER_YEAR}/${linkDigits}`;
       }
 
-      if (resTextUk) resTextUk.textContent = currentMatch.uk;
+      const pendingHtml = `<span style="color:#8BA3BE;font-weight:500;">${s.translatingShort}</span>`;
+      if (resTextUk) {
+        if (isTranslatedReady) resTextUk.textContent = currentMatch.uk;
+        else resTextUk.innerHTML = pendingHtml;
+      }
       if (resTextEn) resTextEn.textContent = currentMatch.en;
-      if (resTextPl) resTextPl.textContent = currentMatch.pl;
-      if (resTextDe) resTextDe.textContent = currentMatch.de;
+      if (resTextPl) {
+        if (isTranslatedReady) resTextPl.textContent = currentMatch.pl;
+        else resTextPl.innerHTML = pendingHtml;
+      }
+      if (resTextDe) {
+        if (isTranslatedReady) resTextDe.textContent = currentMatch.de;
+        else resTextDe.innerHTML = pendingHtml;
+      }
 
       if (trilingualResultCard) trilingualResultCard.classList.add('visible');
     }
 
     async function displayResolvedMatch(matchObj, direction, token) {
       const enLower = (matchObj.en || '').toLowerCase();
-      const cachedUk = matchObj.uk || translationCache[`en->uk:${enLower}`] || matchObj.en;
-      const cachedPl = matchObj.pl || translationCache[`en->pl:${enLower}`] || matchObj.en;
-      const cachedDe = matchObj.de || translationCache[`en->de:${enLower}`] || matchObj.en;
+      const rawUk = matchObj.uk || translationCache[`en->uk:${enLower}`] || '';
+      const rawPl = matchObj.pl || translationCache[`en->pl:${enLower}`] || '';
+      const rawDe = matchObj.de || translationCache[`en->de:${enLower}`] || '';
+      const hasAllLangs = Boolean(rawUk && rawPl && rawDe);
 
       currentMatch = {
         digits: matchObj.digits,
         code: matchObj.code || formatHsDigits(matchObj.digits),
         taric: matchObj.taric || formatHsDigits(matchObj.digits.padEnd(10, '0')),
-        uk: cachedUk,
+        uk: rawUk || matchObj.en,
         en: matchObj.en,
-        pl: cachedPl,
-        de: cachedDe,
-        sourceType: matchObj.sourceType || 'local'
+        pl: rawPl || matchObj.en,
+        de: rawDe || matchObj.en,
+        hierarchyEn: matchObj.hierarchyEn || [],
+        hierarchyDe: matchObj.hierarchyDe || [],
+        hierarchyPl: matchObj.hierarchyPl || [],
+        sourceType: matchObj.sourceType || 'local',
+        matchQuality: matchObj.matchQuality || 'name'
       };
 
-      // 0ms instant UI paint
-      applyMatchToUi(direction);
+      applyMatchToUi(direction, hasAllLangs);
       renderHierarchyBreadcrumb(currentMatch.digits, token);
 
-      // Translate missing languages in parallel if needed
-      if (!matchObj.uk || !matchObj.pl || !matchObj.de) {
-        const quad = await getQuadlingualDescriptions(matchObj.en, matchObj.uk, matchObj.pl, matchObj.de);
-        if (token !== activeRequestToken) return;
-        currentMatch.uk = quad.uk;
-        currentMatch.en = quad.en;
-        currentMatch.pl = quad.pl;
-        currentMatch.de = quad.de;
-        applyMatchToUi(direction);
-        renderHierarchyBreadcrumb(currentMatch.digits, token);
+      if (!hasAllLangs) {
+        showEnrichmentSpinner();
+        try {
+          const quad = await getQuadlingualDescriptions(matchObj.en, rawUk || null, rawPl || null, rawDe || null);
+          if (token !== activeRequestToken) return;
+          currentMatch.uk = quad.uk;
+          currentMatch.en = quad.en;
+          currentMatch.pl = quad.pl;
+          currentMatch.de = quad.de;
+          applyMatchToUi(direction, true);
+          renderHierarchyBreadcrumb(currentMatch.digits, token);
+
+          if (currentMatch.sourceType === 'tariffnumber') {
+            tariffVerbatimCache[`${TARIFFNUMBER_YEAR}_${currentMatch.digits}`] = { ...currentMatch };
+            saveCacheSafe(TARIFF_VERBATIM_CACHE_KEY, tariffVerbatimCache, 500);
+          }
+        } finally {
+          hideEnrichmentSpinner(token === activeRequestToken);
+        }
       }
+    }
+
+    function updateDropdownHighlight(dropdownEl) {
+      if (!dropdownEl) return;
+      const rows = dropdownEl.querySelectorAll('.dropdown-row');
+      rows.forEach((row, idx) => {
+        row.classList.toggle('highlighted', idx === activeDropdownIndex);
+      });
+      if (activeDropdownIndex >= 0 && rows[activeDropdownIndex]) {
+        rows[activeDropdownIndex].scrollIntoView({ block: 'nearest' });
+      }
+    }
+
+    function showDropdownSearchingState(dropdownEl) {
+      if (!dropdownEl) return;
+      const s = UI_STRINGS[currentLang];
+      dropdownEl.innerHTML = `
+        <div class="dropdown-status-row">
+          <svg class="spin-svg" fill="none" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" opacity="0.25"></circle>
+            <path fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+          </svg>
+          <span>${s.searchingOnlineDropdown}</span>
+        </div>
+      `;
+      dropdownEl.classList.add('open');
+    }
+
+    function getMatchQualityBadgeHtml(item, s) {
+      const quality = item.matchQuality || 'name';
+      if (quality === 'exact') {
+        return `<span class="dropdown-match-badge exact">${s.badgeExact}</span>`;
+      }
+      if (quality === 'synonym') {
+        return `<span class="dropdown-match-badge synonym">${s.badgeSynonym}</span>`;
+      }
+      if (quality === 'semantic') {
+        return `<span class="dropdown-match-badge semantic">${s.badgeSemantic}</span>`;
+      }
+      return `<span class="dropdown-match-badge synonym">${s.badgeNameMatch}</span>`;
     }
 
     async function renderDropdownCandidates(dropdownEl, candidates, token) {
       if (!dropdownEl) return;
+      activeDropdownIndex = -1;
       if (!candidates || candidates.length === 0) {
         dropdownEl.classList.remove('open');
         return;
@@ -2819,12 +3750,15 @@
       const s = UI_STRINGS[currentLang];
       const topItems = candidates.slice(0, 8);
 
-      // Instant render with available text
       const renderRows = (titles) => {
         dropdownEl.innerHTML = topItems.map((item, idx) => {
           const levelTag = getCodeLevelLabel(item.digits);
-          const srcTag = item.sourceType === 'tariffnumber' ? 'Tariffnumber.com' : (item.sourceType === 'wco' ? 'WCO HS' : 'Meest DB');
+          const srcTag = (item.sourceType === 'tariffnumber' || item.sourceType === 'local') ? 'Tariffnumber.com' : 'WCO HS';
           const title = titles[idx] || item[currentLang] || item.en;
+          const badgeHtml = getMatchQualityBadgeHtml(item, s);
+          const synNote = item.matchedSynonym
+            ? `<div class="dropdown-syn-hint">↳ ${item.matchedSynonym}</div>`
+            : '';
 
           return `
             <button type="button" class="dropdown-row" data-idx="${idx}">
@@ -2833,9 +3767,10 @@
                   <span class="dropdown-code">${item.code}</span>
                   <span class="dropdown-level">${levelTag}</span>
                   <span class="dropdown-src">${srcTag}</span>
-                  ${idx === 0 ? `<span class="dropdown-best">${s.bestMatchBadge}</span>` : ''}
+                  ${badgeHtml}
                 </div>
                 <div class="dropdown-title">${title}</div>
+                ${synNote}
               </div>
               <span style="color:#0061AF;font-weight:800;align-self:center;">↵</span>
             </button>
@@ -2846,6 +3781,7 @@
           btn.addEventListener('click', () => {
             const idx = parseInt(btn.getAttribute('data-idx'), 10);
             dropdownEl.classList.remove('open');
+            activeDropdownIndex = -1;
             const clickToken = ++activeRequestToken;
             displayResolvedMatch(topItems[idx], 'both', clickToken);
           });
@@ -2855,29 +3791,29 @@
       };
 
       const initialTitles = topItems.map(item => {
+        if (currentLang === 'en') return item.en;
         if (item[currentLang]) return item[currentLang];
-        const cached = translationCache[`en->${currentLang}:${(item.en || '').toLowerCase()}`];
-        return cached || item.en;
+        return translationCache[`en->${currentLang}:${(item.en || '').toLowerCase()}`] || '';
       });
-      renderRows(initialTitles);
 
-      // Translate any untranslated dropdown items in background
-      const needsAnyTranslation = topItems.some((item, i) => !item[currentLang] && initialTitles[i] === item.en && currentLang !== 'en');
-      if (needsAnyTranslation) {
-        const translatedTitles = await Promise.all(topItems.map(async (item) => {
-          if (item[currentLang]) return item[currentLang];
-          if (currentLang === 'en') return item.en;
-          return await autoTranslate(item.en, 'en', currentLang);
-        }));
-        if (token === activeRequestToken && dropdownEl.classList.contains('open')) {
-          renderRows(translatedTitles);
-        }
+      const needsAnyTranslation = currentLang !== 'en' && initialTitles.some(t => !t);
+      if (!needsAnyTranslation) {
+        renderRows(initialTitles);
+        return;
+      }
+
+      const translatedTitles = await Promise.all(topItems.map(async (item, idx) => {
+        if (initialTitles[idx]) return initialTitles[idx];
+        return await autoTranslate(item.en, 'en', currentLang);
+      }));
+      if (token === activeRequestToken) {
+        renderRows(translatedTitles);
       }
     }
 
     /**
      * ============================================================================
-     * 10. BIDIRECTIONAL INPUT HANDLERS (0ms INSTANT + PARALLEL TARIFFNUMBER.COM)
+     * 11. BIDIRECTIONAL INPUT HANDLERS (STRICT ZERO FALSE-POSITIVE LOGIC)
      * ============================================================================
      */
     hsCodeInput.addEventListener('input', (e) => {
@@ -2902,14 +3838,12 @@
         return;
       }
 
-      // 1. Instant 0ms local + WCO lookup
       const localMatches = findInstantMatchesByCode(digits);
       if (localMatches.length > 0) {
         displayResolvedMatch(localMatches[0], 'code-to-desc', token);
         renderDropdownCandidates(codeDropdown, localMatches, token);
       }
 
-      // 2. Non-blocking parallel Tariffnumber.com enrichment (with 2.5s hard timeout)
       if (digits.length >= 4) {
         debounceTimer = setTimeout(async () => {
           showEnrichmentSpinner();
@@ -2941,6 +3875,7 @@
       toggleFieldClearButtons();
 
       const rawVal = e.target.value;
+      const s = UI_STRINGS[currentLang];
       clearTimeout(debounceTimer);
       const token = ++activeRequestToken;
 
@@ -2949,14 +3884,34 @@
         return;
       }
 
-      // 1. Instant 0ms local + WCO lookup
+      // 1. Strict word-boundary & same-script local search
       let localMatches = searchInstantByText(rawVal);
       if (localMatches.length > 0) {
         displayResolvedMatch(localMatches[0], 'desc-to-code', token);
         renderDropdownCandidates(descDropdown, localMatches, token);
+      } else {
+        // NEVER force an unrelated false-positive code when there is no credible match!
+        currentMatch = null;
+        isProgrammaticUpdate = true;
+        hsCodeInput.value = '';
+        isProgrammaticUpdate = false;
+        toggleFieldClearButtons();
+
+        if (trilingualResultCard) trilingualResultCard.classList.remove('visible');
+        if (sourceTagBadge) sourceTagBadge.classList.remove('visible');
+
+        if (codeStatusHint) {
+          codeStatusHint.textContent = s.searchingCodeHint;
+          codeStatusHint.className = 'field-hint searching';
+        }
+        if (rawVal.trim().length >= 3) {
+          showDropdownSearchingState(descDropdown);
+        } else if (descDropdown) {
+          descDropdown.classList.remove('open');
+        }
       }
 
-      // 2. Non-blocking translation + Tariffnumber.com enrichment
+      // 2. Smart online semantic fallback (MyMemory / Google GTX -> WCO HS 5,300+ & Tariffnumber.com)
       if (rawVal.trim().length >= 3) {
         debounceTimer = setTimeout(async () => {
           showEnrichmentSpinner();
@@ -2966,40 +3921,54 @@
 
             const searchPhrase = (enQuery || rawVal.trim()).trim();
 
-            if (enQuery && normalizeText(enQuery) !== normalizeText(rawVal)) {
-              const extraLocal = searchInstantByText(enQuery);
-              const seen = new Set(localMatches.map(m => m.digits));
-              for (const item of extraLocal) {
-                if (!seen.has(item.digits)) {
-                  localMatches.push(item);
-                  seen.add(item.digits);
+            // Check built-in catalog & 5,300+ WCO HS codes using the English translation
+            const semanticMatches = [];
+            const seenDigits = new Set(localMatches.map(m => m.digits));
+
+            if (enQuery && tokenize(enQuery).join(' ') !== tokenize(rawVal).join(' ')) {
+              const catalogViaEn = searchInstantByText(enQuery);
+              for (const item of catalogViaEn) {
+                if (!seenDigits.has(item.digits)) {
+                  semanticMatches.push({ ...item, matchQuality: 'semantic' });
+                  seenDigits.add(item.digits);
                 }
               }
-              if (localMatches.length > 0) {
-                displayResolvedMatch(localMatches[0], 'desc-to-code', token);
-                renderDropdownCandidates(descDropdown, localMatches, token);
+
+              const wcoViaEn = searchWcoByTranslatedEnglish(enQuery);
+              for (const item of wcoViaEn) {
+                if (!seenDigits.has(item.digits)) {
+                  semanticMatches.push(item);
+                  seenDigits.add(item.digits);
+                }
               }
             }
 
+            // Also query Tariffnumber.com live search in parallel
             const tariffMatches = await queryTariffNumberLive(searchPhrase, false);
             if (token !== activeRequestToken) return;
 
-            if (tariffMatches.length > 0) {
-              const combined = [...tariffMatches];
-              const seenAll = new Set(tariffMatches.map(m => m.digits));
-              for (const lm of localMatches) {
-                if (!seenAll.has(lm.digits)) {
-                  combined.push(lm);
-                  seenAll.add(lm.digits);
-                }
+            for (const tm of tariffMatches) {
+              if (!seenDigits.has(tm.digits)) {
+                semanticMatches.push(tm);
+                seenDigits.add(tm.digits);
               }
+            }
+
+            const combined = [...localMatches, ...semanticMatches];
+            if (combined.length > 0) {
               await displayResolvedMatch(combined[0], 'desc-to-code', token);
               renderDropdownCandidates(descDropdown, combined, token);
+            } else if (localMatches.length === 0) {
+              if (codeStatusHint) {
+                codeStatusHint.textContent = s.noMatchFound;
+                codeStatusHint.className = 'field-hint';
+              }
+              if (descDropdown) descDropdown.classList.remove('open');
             }
           } finally {
             hideEnrichmentSpinner(token === activeRequestToken);
           }
-        }, 220);
+        }, 250);
       }
     });
 
@@ -3013,6 +3982,7 @@
       isProgrammaticUpdate = true;
       hsCodeInput.value = '';
       descInput.value = '';
+      descInput.placeholder = s.row2Placeholder;
       isProgrammaticUpdate = false;
       toggleFieldClearButtons();
 
@@ -3032,7 +4002,7 @@
 
     /**
      * ============================================================================
-     * 11. LANGUAGE SWITCHER & EVENT INITIALIZATION
+     * 12. LANGUAGE SWITCHER & EVENT INITIALIZATION
      * ============================================================================
      */
     function setLanguage(lang) {
@@ -3060,6 +4030,8 @@
       descInput.placeholder = s.row2Placeholder;
       setText('syncDirectionText', s.syncBoth);
       setText('uiHierarchyTitle', s.hierarchyTitle);
+      setText('uiCopyNoSpacesLabel', s.copyNoSpaces);
+      setText('uiCopyFullPathLabel', s.copyFullPath);
 
       document.querySelectorAll('.ui-copy-label').forEach(el => {
         el.textContent = s.copyBtn;
@@ -3071,8 +4043,34 @@
         renderHierarchyBreadcrumb(currentMatch.digits, langToken);
       } else if (codeStatusHint) {
         codeStatusHint.textContent = s.row1HintDefault;
+        codeStatusHint.className = 'field-hint';
       }
     }
+
+    function attachDropdownKeyboardNav(inputEl, dropdownEl) {
+      if (!inputEl || !dropdownEl) return;
+      inputEl.addEventListener('keydown', (e) => {
+        if (!dropdownEl.classList.contains('open')) return;
+        const rows = dropdownEl.querySelectorAll('.dropdown-row');
+        if (!rows.length) return;
+
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          activeDropdownIndex = (activeDropdownIndex + 1) % rows.length;
+          updateDropdownHighlight(dropdownEl);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          activeDropdownIndex = (activeDropdownIndex - 1 + rows.length) % rows.length;
+          updateDropdownHighlight(dropdownEl);
+        } else if (e.key === 'Enter' && activeDropdownIndex >= 0 && rows[activeDropdownIndex]) {
+          e.preventDefault();
+          rows[activeDropdownIndex].click();
+        }
+      });
+    }
+
+    attachDropdownKeyboardNav(hsCodeInput, codeDropdown);
+    attachDropdownKeyboardNav(descInput, descDropdown);
 
     document.querySelectorAll('.lang-btn').forEach(btn => {
       btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang')));
@@ -3095,6 +4093,27 @@
     const copyDescBtn = document.getElementById('copyDescBtn');
     if (copyDescBtn) copyDescBtn.addEventListener('click', () => copyText(descInput.value));
 
+    if (copyNoSpacesBtn) {
+      copyNoSpacesBtn.addEventListener('click', () => {
+        const rawDigits = normalizeDigits(hsCodeInput.value || (currentMatch ? currentMatch.digits : ''));
+        copyText(rawDigits);
+      });
+    }
+
+    if (copyFullPathBtn) {
+      copyFullPathBtn.addEventListener('click', () => {
+        if (!hierarchyChain) return;
+        const parts = Array.from(hierarchyChain.querySelectorAll('.hierarchy-chip-text'))
+          .map(el => el.textContent.trim())
+          .filter(Boolean);
+        if (parts.length > 0) {
+          copyText(parts.join(' → '));
+        } else if (currentMatch) {
+          copyText(currentMatch[currentLang] || currentMatch.en);
+        }
+      });
+    }
+
     document.querySelectorAll('.tri-copy-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const target = btn.getAttribute('data-copy-target');
@@ -3110,9 +4129,11 @@
       const descContainer = document.getElementById('descContainer');
       if (codeDropdown && codeContainer && !codeContainer.contains(e.target)) {
         codeDropdown.classList.remove('open');
+        activeDropdownIndex = -1;
       }
       if (descDropdown && descContainer && !descContainer.contains(e.target)) {
         descDropdown.classList.remove('open');
+        activeDropdownIndex = -1;
       }
     });
 
@@ -3120,6 +4141,7 @@
       if (e.key === 'Escape') {
         if (codeDropdown) codeDropdown.classList.remove('open');
         if (descDropdown) descDropdown.classList.remove('open');
+        activeDropdownIndex = -1;
       }
     });
 
