@@ -1,0 +1,18 @@
+{
+  "_comment": "url — откуда скачивать автоматически (GitHub Actions имеет доступ в интернет). Если url пустой, берётся файл из папки sources/ (положите туда вручную). Расширение файла определяет парсер.",
+  "cn": {
+    "url": "https://op.europa.eu/o/opportal-service/euvoc-download-handler?cellarURI=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fcellar%2F79c210b8-c4a3-11f0-8da2-01aa75ed71a1.0001.01%2FDOC_1&fileName=ESTAT-CN2026-skos-ap-eu.rdf",
+    "file": "sources/cn",
+    "_hint": "Eurostat CN SKOS-AP RDF (ESTAT-CN20XX-skos-ap-eu.rdf); можно .rdf, .zip или .rar. Файл ~450 МБ — в git не коммитить, лучше задать url."
+  },
+  "ukt_1_49": {
+    "url": "https://zakon.rada.gov.ua/laws/show/2697а-20/print",
+    "file": "sources/ukt_1_49",
+    "_hint": ".htm (парсер таблиц) или .txt (текст версии для печати)"
+  },
+  "ukt_50_97": {
+    "url": "https://zakon.rada.gov.ua/laws/show/2697%D0%B1-20/print",
+    "file": "sources/ukt_50_97",
+    "_hint": "Закон 2697-IX, Групи 50-97, версия для печати, .htm"
+  }
+}
