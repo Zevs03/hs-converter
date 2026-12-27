@@ -20,6 +20,7 @@ ap.add_argument("--ukt", nargs="+", required=True)
 ap.add_argument("--hs")
 ap.add_argument("--synonyms", nargs="*", default=[], help="один или несколько synonyms*.json: {\"8542\": [\"озу\"]}; списки по одному ключу склеиваются")
 ap.add_argument("--ua-fill", help="ua_fill.json {code: ukrainian}: переводы для 2/4/6-знаков без украинского текста")
+ap.add_argument("--tr-fill", help="tr_fill.json {code: {pl: .., de: ..}}: переводы EN->PL/DE для 4/6-знаков без текста в EU CN")
 ap.add_argument("--out", default="codes.json")
 a = ap.parse_args()
 
@@ -63,6 +64,14 @@ if a.ua_fill:
     for k, v in json.load(open(a.ua_fill, encoding="utf-8")).items():
         if k in db and "ua" not in db[k]:
             db[k]["ua"] = v
+
+# переводы PL/DE (только там, где текста нет)
+if a.tr_fill:
+    for k, v in json.load(open(a.tr_fill, encoding="utf-8")).items():
+        if k in db:
+            for l, t in v.items():
+                if l not in db[k]:
+                    db[k][l] = t
 
 # parent = ближайший существующий префикс
 for c, r in db.items():

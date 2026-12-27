@@ -109,6 +109,8 @@ cmd = [TOOLS / "build_all.py", "--cn", cn_json, "--ukt", *ukt, "--hs", TOOLS / "
 syn_files = [ROOT / n for n in ("synonyms.json", "synonyms_manual.json") if (ROOT / n).exists()]
 if syn_files:
     cmd += ["--synonyms", *syn_files]
+if (ROOT / "tr_fill.json").exists():
+    cmd += ["--tr-fill", ROOT / "tr_fill.json"]
 if (ROOT / "ua_fill.json").exists():
     cmd += ["--ua-fill", ROOT / "ua_fill.json"]
 run(*cmd)
