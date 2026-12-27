@@ -1,13 +1,12 @@
-# Автообновление codes.json
 
-Положите содержимое этой папки в корень репозитория `hs-converter` (рядом с `index.html`).
+# HS Code Converter (WCO HS / EU CN / TARIC)
 
-- `tools/sources.json` — откуда брать данные (url) или имена файлов в `sources/`.
-- `synonyms.json` — разговорные названия: `{"8507": ["повербанк","power bank"], "854232": ["оперативка","озу"]}` (ключ — код любого уровня, синонимы наследуются всеми дочерними кодами).
-- `.github/workflows/update-codes.yml` — раз в квартал (и по кнопке Run workflow) пересобирает `codes.json` и открывает Pull Request.
-- Если проверки не пройдены (источник поменял формат, кодов стало на 5%+ меньше) — файл НЕ перезаписывается, запуск красный.
+A bidirectional web converter for customs commodity codes and product descriptions with automatic data fetching from **Tariffnumber.com (2026)** and the **WCO Harmonized System** nomenclature.
 
-Ручное обновление: положите новые файлы в `sources/` (cn.rar/.zip/.rdf, ukt_1_49.htm|txt, ukt_50_97.htm) и сделайте push — workflow запустится сам.
-Локально: `pip install unrar-cffi && python3 tools/update_codes.py`
+🌐 **Live Demo:** [https://zevs03.github.io/hs-converter/](https://zevs03.github.io/hs-converter/)
 
-В url можно использовать `{year}` (например `.../ESTAT-CN{year}-skos-ap-eu.rdf`): скрипт сам попробует следующий, текущий и прошлый год. (Шаблон адреса Eurostat не проверялся — подставьте реальный.)
+## Key Features
+- **Bidirectional Lookup:** Instant decoding of HS/CN/TARIC codes into product descriptions and reverse code search by product name.
+- **All Classification Levels:** Supports **4-, 6-, 8-, and 10-digit** codes (`HS 4` → `HS 6` → `EU CN 8` → `EU TARIC 10`).
+- **4 Languages Supported:** Ukrainian (`UA`), English (`EN`), Polish (`PL`), and German (`DE`).
+- **Zero Backend:** Runs as a lightweight static web app built with pure HTML/CSS/JS and local browser caching.
